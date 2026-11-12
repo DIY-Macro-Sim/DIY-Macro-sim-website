@@ -54,7 +54,7 @@ $$ {#eq-lewis_K2}
 
 where the subscripts 1 and 2 refer to the traditional and modern sector, respectively, and $Y_t$, $w_t$, $L_t$, $MPL_t$, $K_t$, and $P_t$ represent output, the real wage rate, employment,  the marginal product of labour, the capital stock, and profits, respectively.
 
- @eq-lewis_Y1 describes output determination in the traditional sector. The variable $\lambda$ is the employment level beyond which the marginal product of labour (MPL) in sector 1 becomes zero. As long as employment is above this threshold, there is surplus labour and output is fixed at the level implied by the level of employment for which the MPL becomes zero ($\lambda$). If actual employment falls below this level, the sector faces a production function that is increasing in employment but with diminishing marginal returns $(\alpha \in (0,1))$. By @eq-lewis_w1, the real wage in the traditional sector is an exogenously given subsistence wage $w^S$. @eq-lewis_L1 says that the level of employment in the traditional sector is residually determined by the total labour supply net of employment in the modern sector. Total labour is taken to be exogenous. Unlike the traditional sector, the modern sector employs capital. @eq-lewis_Y2 is the production function of the modern sector, which exhibits constant returns to scale and diminishing marginal returns $(\beta\in (0,1))$. @eq-lewis_w2 specifies wage determination in the modern sector. If there is surplus labour in the traditional sector, the modern sector pays a wage premium $\rho$ on the subsistence wage. As soon as surplus labour is depleted, the modern sector faces an upward-sloping labour supply curve, which we model for simplicity as a linear function with slope coefficient $\gamma$. @eq-lewis_MPL specifies the marginal product of labour of the modern sector: $MPL_{2t}=\beta L_{2t}^{\beta-1} K_{2t}^{1-\beta} = \beta \frac{Y_{2t}}{L_{2t}}$. @eq-lewis_L2 is the labour demand curve of the modern sector. To maximise profits, the firm would have to equalise the real wage and the MPL: $w_{2t}=MPL_{2t}$. @eq-lewis_L2 specifies this as a gradual process, where the rate at which the modern firm attracts workers from the traditional sector is increasing in the gap between their marginal product and the fixed wage the firm pays these workers. Finally, @eq-lewis_P2 defines profits in the modern sector, and @eq-lewis_K2 describes capital accumulation in that sector, where it is assumed that all profits are invested $(P_{2t}=I_{2t})$.
+ @eq-lewis_Y1 describes output determination in the traditional sector. The variable $\lambda$ is the employment level beyond which the marginal product of labour (MPL) in sector 1 becomes zero. As long as employment is above this threshold, there is surplus labour and output is fixed at the level implied by the level of employment for which the MPL becomes zero ($\lambda$). If actual employment falls below this level, the sector faces a production function that is increasing in employment but with diminishing marginal returns $(\alpha \in (0,1))$. By @eq-lewis_w1, the real wage in the traditional sector is an exogenously given subsistence wage $w^S$. @eq-lewis_L1 says that the level of employment in the traditional sector is residually determined by the total labour supply net of employment in the modern sector. Total labour is taken to be exogenous.^[Note that the model is only defined as long as there is labour left in the traditional sector $(L_{1t} > 0)$. Once it has been fully absorbed by the modern sector, nothing prevents employment in the modern sector from exceeding the total labour supply. The simulations below are therefore terminated in the period in which $L_{1t}$ reaches zero.] Unlike the traditional sector, the modern sector employs capital. @eq-lewis_Y2 is the production function of the modern sector, which exhibits constant returns to scale and diminishing marginal returns $(\beta\in (0,1))$. @eq-lewis_w2 specifies wage determination in the modern sector. If there is surplus labour in the traditional sector, the modern sector pays a wage premium $\rho$ on the subsistence wage. As soon as surplus labour is depleted, the modern sector faces an upward-sloping labour supply curve, which we model for simplicity as a linear function with slope coefficient $\gamma$. @eq-lewis_MPL specifies the marginal product of labour of the modern sector: $MPL_{2t}=\beta L_{2t}^{\beta-1} K_{2t}^{1-\beta} = \beta \frac{Y_{2t}}{L_{2t}}$. @eq-lewis_L2 is the labour demand curve of the modern sector. To maximise profits, the firm would have to equalise the real wage and the MPL: $w_{2t}=MPL_{2t}$. @eq-lewis_L2 specifies this as a gradual process, where the rate at which the modern firm attracts workers from the traditional sector is increasing in the gap between their marginal product and the fixed wage the firm pays these workers. Finally, @eq-lewis_P2 defines profits in the modern sector, and @eq-lewis_K2 describes capital accumulation in that sector, where it is assumed that all profits are invested $(P_{2t}=I_{2t})$.
 
 ## Simulation
 
@@ -88,14 +88,14 @@ S=3
 s=1
 
 # Create (S x Q)-matrices that will contain the simulated data
-Y1=matrix(data=1,nrow=S,ncol=Q) # Output in sector 1 (traditional)
-Y2=matrix(data=1,nrow=S,ncol=Q) # Output in sector 2 (modern)
-L1=matrix(data=1,nrow=S,ncol=Q) # employment in sector 1
-L2=matrix(data=1,nrow=S,ncol=Q) # employment in sector 2
-w2=matrix(data=1,nrow=S,ncol=Q) # real wage sector 2
-MPL2 = matrix(data=1, nrow=S, ncol=Q) # marginal product of labour in sector 2
-K=matrix(data=1,nrow=S,ncol=Q) # capital stock (only in sector 2)
-P2=matrix(data=1,nrow=S,ncol=Q) #  profits in sector 2
+Y1=matrix(data=NA,nrow=S,ncol=Q) # Output in sector 1 (traditional)
+Y2=matrix(data=NA,nrow=S,ncol=Q) # Output in sector 2 (modern)
+L1=matrix(data=NA,nrow=S,ncol=Q) # employment in sector 1
+L2=matrix(data=NA,nrow=S,ncol=Q) # employment in sector 2
+w2=matrix(data=NA,nrow=S,ncol=Q) # real wage sector 2
+MPL2 = matrix(data=NA, nrow=S, ncol=Q) # marginal product of labour in sector 2
+K=matrix(data=NA,nrow=S,ncol=Q) # capital stock (only in sector 2)
+P2=matrix(data=NA,nrow=S,ncol=Q) #  profits in sector 2
 
 # Set fixed parameter values
 alpha=0.9 # labour elasticity of output, sector 1
@@ -120,6 +120,12 @@ end = rep(NA, S)
 # Initialise such that there is surplus labour (L1 > lambda)
 L1[,1]= 0.9*L
 L2[,1]= L - L1[,1]
+
+# Set initial values of variables that enter the model with a lag
+K[,1]=1
+P2[,1]=1
+MPL2[,1]=1
+w2[,1]=1
 
 # Simulate the model by looping over T time periods for S different scenarios
 for (i in 1:S){
@@ -174,6 +180,9 @@ for (i in 1:S){
     
       if (L1[i, t] <= 0) {
         end[i] = t # record when L1 becomes non-positive, which terminates the simulation
+        # discard the values of this final period, in which L1 overshoots below zero
+        Y1[i,t] = Y2[i,t] = L1[i,t] = L2[i,t] = w2[i,t] = MPL2[i,t] = K[i,t] = P2[i,t] = NA
+        break # stop the simulation of this scenario
       }
     
     # Update time index  
@@ -226,14 +235,14 @@ S = 3
 s = 1
 
 # Create (S x Q)-matrices that will contain the simulated data
-Y1 = np.ones((S, Q))  # Output in sector 1 (traditional)
-Y2 = np.ones((S, Q))  # Output in sector 2 (modern)
-L1 = np.ones((S, Q))  # Employment in sector 1
-L2 = np.ones((S, Q))  # Employment in sector 2
-w2 = np.ones((S, Q))  # Real wage sector 2
-MPL2 = np.ones((S, Q))  # Marginal product of labour in sector 2
-K = np.ones((S, Q))  # Capital stock (only in sector 2)
-P2 = np.ones((S, Q))  # Profits in sector 2
+Y1 = np.full((S, Q), np.nan)  # Output in sector 1 (traditional)
+Y2 = np.full((S, Q), np.nan)  # Output in sector 2 (modern)
+L1 = np.full((S, Q), np.nan)  # Employment in sector 1
+L2 = np.full((S, Q), np.nan)  # Employment in sector 2
+w2 = np.full((S, Q), np.nan)  # Real wage sector 2
+MPL2 = np.full((S, Q), np.nan)  # Marginal product of labour in sector 2
+K = np.full((S, Q), np.nan)  # Capital stock (only in sector 2)
+P2 = np.full((S, Q), np.nan)  # Profits in sector 2
 
 # Set fixed parameter values
 alpha = 0.9  # Labour elasticity of output, sector 1
@@ -258,6 +267,12 @@ end = np.full(S, np.nan)
 # Initialise such that there is surplus labour (L1 > lambda)
 L1[:, 0] = 0.9 * L
 L2[:, 0] = L - L1[:, 0]
+
+# Set initial values of variables that enter the model with a lag
+K[:, 0] = 1
+P2[:, 0] = 1
+MPL2[:, 0] = 1
+w2[:, 0] = 1
 
 # Simulate the model by looping over time periods for different scenarios
 for i in range(S):
@@ -301,6 +316,10 @@ for i in range(S):
         # Record when L1 becomes non-positive
         if L1[i, t] <= 0:
             end[i] = t
+            # Discard the values of this final period, in which L1 overshoots below zero
+            for x in (Y1, Y2, L1, L2, w2, MPL2, K, P2):
+                x[i, t] = np.nan
+            break  # Stop the simulation of this scenario
 
         # Update time index
         t += 1
@@ -333,7 +352,7 @@ Tmax=50
 Tmin=2
 
 #Output in the two sectors, baseline
-plot(Y1[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="Y", ylim=range(Y1[1, Tmin:Tmax],Y2[1, Tmin:Tmax])) 
+plot(Y1[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="Y", ylim=range(Y1[1, Tmin:Tmax],Y2[1, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Output in traditional (Y1) and modern (Y2) sector", xlab = 'Time',cex=0.8 ,line=2)
 lines(Y2[1, Tmin:Tmax],lty=2)
 abline(v = tp[1], col = "darkred")
@@ -348,7 +367,7 @@ legend("topleft", legend=c(expression(Y[1]), expression(Y[2])),
 #| fig-cap: Employment in traditional (L1) and modern (L2) sector
 
 #Employment in the two sectors, baseline
-plot(L1[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="L", ylim=range(L1[1, Tmin:Tmax],L2[1, Tmin:Tmax])) 
+plot(L1[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="L", ylim=range(L1[1, Tmin:Tmax],L2[1, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Employment in traditional (L1) and modern (L2) sector", xlab = 'Time',cex=0.8 ,line=2)
 lines(L2[1, Tmin:Tmax],lty=2)
 abline(v = tp[1], col = "darkred")
@@ -363,14 +382,14 @@ legend("right", legend=c(expression(L[1]), expression(L[2])),
 #| fig-cap: Capital accumulation and profits in modern sector
 
 #Profits and capital accumulation in manufacturing, baseline
-plot(P2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="", ylim=range(P2[1, Tmin:Tmax])) 
+plot(P2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="", ylim=range(P2[1, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Capital accumulation and profits in modern sector", ylab = expression(P[2]), xlab = 'Time', cex=0.8, line=2)
 abline(v = tp[1], col = "darkred")
 par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(K[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=2, font.main=1,cex.main=1,ylab = '', axes=FALSE,
-     xlab = '',ylim = range(K[1, Tmin:Tmax]),cex.axis=1,cex.lab=0.75)
-axis(side = 4, at = pretty(range(K[1, Tmin:Tmax])), tcl = 0.5)
+     xlab = '',ylim = range(K[1, Tmin:Tmax], na.rm=TRUE),cex.axis=1,cex.lab=0.75)
+axis(side = 4, at = pretty(range(K[1, Tmin:Tmax], na.rm=TRUE)), tcl = 0.5)
 mtext(expression(K[2]), side = 4, line = 2)
 legend("bottomright", legend=c(expression(P[2]), expression(K[2])),
        lty=1:2, cex=0.8, bty = "n", y.intersp=0.8)
@@ -384,14 +403,14 @@ legend("bottomright", legend=c(expression(P[2]), expression(K[2])),
 #| fig-cap: Real wage and profit share in modern sector
 
 # Real wage and profit share in manufacturing
-plot(PS2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="", xlim=range(Tmin:Tmax), ylim=range(PS2[1, Tmin:Tmax])) 
+plot(PS2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab="", xlim=range(Tmin:Tmax), ylim=range(PS2[1, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Profit share and real wage in modern sector",ylab = expression(pi[2]), xlab = 'Time', cex=0.8, line=2)
 abline(v = tp[1], col = "darkred")
 par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(w2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=2, font.main=1,cex.main=1,ylab = '', axes=FALSE, xlim=range(0:Tmax),
-     xlab = '', ylim = range(w2[1, Tmin:Tmax]), cex.axis=1,cex.lab=0.75)
-axis(side = 4, at = pretty(range(w2[1, Tmin:Tmax])), tcl = 0.5)
+     xlab = '', ylim = range(w2[1, Tmin:Tmax], na.rm=TRUE), cex.axis=1,cex.lab=0.75)
+axis(side = 4, at = pretty(range(w2[1, Tmin:Tmax], na.rm=TRUE)), tcl = 0.5)
 mtext(expression(w[2]), side = 4, line = 2)
 legend("topleft", legend=c(expression(pi[2]), expression(w[2])),
        lty=1:2, cex=0.8, bty = "n", y.intersp=0.8)
@@ -403,7 +422,7 @@ legend("topleft", legend=c(expression(pi[2]), expression(w[2])),
 #| fig-cap: Aggregate profit share
 
 # Aggregate profit share
-plot(PS[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab=expression(pi), xlim=range(Tmin:Tmax), ylim=range(PS[1, Tmin:Tmax])) 
+plot(PS[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlab="", ylab=expression(pi), xlim=range(Tmin:Tmax), ylim=range(PS[1, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Aggregate profit share",ylab = '', xlab = 'Time', cex=0.8, line=2)
 abline(v = tp[1], col = "darkred")
 
@@ -417,7 +436,7 @@ abline(v = tp[1], col = "darkred")
 #| fig-cap: Output in modern sector under different scenarios
 
 Tmax=60
-plot(Y2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlim=range(Tmin:Tmax), xlab="", ylab=expression(Y[2]), ylim=range(Y2[1, Tmin:Tmax],Y2[2, Tmin:Tmax])) 
+plot(Y2[1, Tmin:Tmax],type="l", col=1, lwd=2, lty=1, xlim=range(Tmin:Tmax), xlab="", ylab=expression(Y[2]), ylim=range(Y2[1, Tmin:Tmax],Y2[2, Tmin:Tmax], na.rm=TRUE)) 
 title(main="Output in  modern sector", xlab = 'Time',cex=0.8 ,line=2)
 lines(Y2[2, Tmin:Tmax],lty=2)
 lines(Y2[3, Tmin:Tmax],lty=3)
@@ -438,7 +457,7 @@ legend("bottomright", legend=c("1: baseline", "2: lower subsistence wage", "3: s
 import matplotlib.pyplot as plt
 
 # Set start and end periods for plots (set as integers)
-Tmax = int(end[0] -2)
+Tmax = int(end[0] - 1)
 Tmin = int(2)
 
 # Output in the two sectors, baseline
@@ -452,7 +471,7 @@ plt.axvline(x=tp[0], color='darkred', linestyle='-')
 plt.title('Output in traditional (Y1) and modern (Y2) sector')
 plt.xlabel('Time')
 plt.ylabel('Y')
-plt.ylim(min(Y1[0, Tmin:Tmax]), max(Y2[0, Tmin:Tmax]))
+plt.ylim(np.nanmin(Y1[0, Tmin:Tmax + 1]), np.nanmax(Y2[0, Tmin:Tmax + 1]))
 
 # Add legend
 plt.legend(loc='upper left')
