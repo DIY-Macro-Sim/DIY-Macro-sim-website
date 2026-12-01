@@ -78,7 +78,7 @@ beta[4,s:Q]=0.8 # scenario 4: reduction in accelerator coefficient
 # Simulate the model by looping over Q time periods for S different scenarios
 for (i in 1:S){
   
-  for (t in 2:Q){
+  for (t in 3:Q){ # start in period 3, as investment depends on income two periods ago
     
     for (iterations in 1:500){ # run the model 500-times in each period
       
@@ -129,7 +129,8 @@ Q = 200
 S = 4
 
 # Set period in which shock/shift will occur
-s = 50
+# (Python is 0-based, so s = 49 is the 50th period, as in the R code)
+s = 49
 
 # Create (S x Q)-arrays that will contain the simulated data
 Y = np.ones((S, Q))  # Income/output
@@ -154,7 +155,7 @@ beta[3, s:Q] = 0.8   # scenario 4: reduction in accelerator coefficient
 # Simulate the model by looping over Q time periods for S different scenarios
 for i in range(S):
     
-    for t in range(1, Q):
+    for t in range(2, Q):  # start in the 3rd period, as investment depends on income two periods ago
         
         for iterations in range(500):  # run the model 500-times in each period
             
@@ -180,7 +181,7 @@ for i in range(S):
 
 ### Plots
 
-@fig-baseline displays the model's dynamics under the baseline scenario. The model generates cycles in aggregate output, consumption and investment that are constrained by the output ceiling $Y^C=80$ and the investment floor $I_0-D=0$. These cycles are permanent, i.e. they don't require any external shocks, and they are (roughly) periodic, with a cycle length from peak (trough) to peak (trough) of around 13.5 periods. What generates the turning points? Suppose income is on an increasing trajectory. The accelerator effect on investment will amplify this process as firms will increase their investment, which raises aggregate demand and increases income further. When the output ceiling is reached, the change in income becomes zero, and investment demand decreases relative to the boom phase. This decrease in investment lowers aggregate output, and the accelerator effect again amplifies this tendency that now plays out on a downward trajectory until net investment hits the lower bound. Once investment has stopped its downward trajectory, aggregate income stops falling as well, which allows the accelerator effect to turn positive again and thereby induce a new cycle.
+@fig-baseline displays the model's dynamics under the baseline scenario. The model generates cycles in aggregate output, consumption and investment that are constrained by the output ceiling $Y^C=80$ and the investment floor $I_0-D=0$. These cycles are permanent, i.e. they don't require any external shocks, and they are (roughly) periodic, with a cycle length from peak (trough) to peak (trough) of around 13 periods. What generates the turning points? Suppose income is on an increasing trajectory. The accelerator effect on investment will amplify this process as firms will increase their investment, which raises aggregate demand and increases income further. When the output ceiling is reached, the change in income becomes zero, and investment demand decreases relative to the boom phase. This decrease in investment lowers aggregate output, and the accelerator effect again amplifies this tendency that now plays out on a downward trajectory until net investment hits the lower bound. Once investment has stopped its downward trajectory, aggregate income stops falling as well, which allows the accelerator effect to turn positive again and thereby induce a new cycle.
 
 ```{r}
 #| label: fig-baseline

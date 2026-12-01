@@ -244,9 +244,9 @@ Tmax=100
 Tmin =10
 
 # Plot aggregate output and capital stock
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(Y[1, Tmin:Tmax], type="l", col=1, lwd=2, lty=1, xlab="Time", ylab="Y") 
 title(main="Aggregate output and capital stock", cex=0.8)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(K[1, Tmin:Tmax], type="l", col=1, lwd=2, lty=2, font.main=1, cex.main=1,ylab = '', axes=FALSE,
      xlab = '', ylim = range(K[1, Tmin:Tmax]), cex=0.8)

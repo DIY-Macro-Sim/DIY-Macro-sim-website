@@ -143,7 +143,8 @@ T = 100
 S = 4
 
 # Set period in which shock/shift will occur
-s = 5
+# (Python is 0-based, so s = 4 is the 5th period, as in the R code)
+s = 4
 
 # Create (S x T)-matrices that will contain the simulated data
 N = np.zeros((S, T))  # population
@@ -204,11 +205,11 @@ Tmax=20
 
 ## Baseline
 #Population and real income
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(N[1, 2:(Tmax+1)],type="l", lwd=2, lty=1, xlim=range(0:(Tmax)), ylab = '', xlab = '')
 title(ylab = 'N', xlab = 'Time',cex=0.8, line=2)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
-plot(Y[1, 2:Tmax],type="l", col=1, lwd=2, lty=2, font.main=1,cex.main=1,ylab = '', axes=FALSE,
+plot(Y[1, 2:(Tmax+1)],type="l", col=1, lwd=2, lty=2, font.main=1,cex.main=1,ylab = '', axes=FALSE, xlim=range(0:(Tmax)),
      xlab = '',ylim = range(Y[1, 2:20]),cex=0.8)
 axis(side = 4, at = pretty(range(Y[1, 2:Tmax])), tcl = 0.5)
 mtext("Y", side = 4, line = 2)

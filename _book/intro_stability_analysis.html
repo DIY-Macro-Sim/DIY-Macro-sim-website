@@ -578,9 +578,9 @@ y_t = a_0 + a_1y_{t-1}.
 <p>One way to find a solution is through (manual) iteration:</p>
 <p><span class="math display">\[y_0,\]</span> <span class="math display">\[y_1 = a_0 + a_1 y_0,\]</span> <span class="math display">\[y_2 = a_0 + a_1(a_0 + a_1 y_0) = a_0(a_1+1) + a_1^2y_0 ,\]</span> <span class="math display">\[y_3 = a_0 + a_1[a_0 + a_1(a_0 +a_1y_0)]= a_0(a_1^2+a_1+1) + a_1^3y_0\]</span> <span class="math display">\[...,\]</span> <span class="math display">\[y_t = a_0\sum^{t-1}_{i=0} a_1^i + a_1^ty_0 \]</span></p>
 <p>This is effectively the same approach we have used before to solve economic models via simulation.</p>
-<p>If <span class="math inline">\(a_1\neq1\)</span>, the term <span class="math inline">\(a_0\sum^{t-1}_{i=0} a_1^i\)</span> is a convergent geometric series:</p>
+<p>If <span class="math inline">\(a_1\neq1\)</span>, the term <span class="math inline">\(a_0\sum^{t-1}_{i=0} a_1^i\)</span> is a geometric series with the closed-form solution:</p>
 <p><span class="math display">\[a_0\sum^{t-1}_{i=0} a_1^i= a_0\frac{(1-a_1^t)}{1-a_1}.\]</span></p>
-<p>Thus, the solution thus takes the form:</p>
+<p>The solution thus takes the form:</p>
 <p><span class="math display">\[
 y_t = \frac{a_0(1-a_1^t)}{1-a_1} + a_1^ty_0 =\frac{a_0}{1-a_1} + a_1^t\left(y_0 - \frac{a_0}{1-a_1}\right).
 \]</span></p>
@@ -596,37 +596,38 @@ y_t = \underbrace{\frac{a_0}{1-a_1}}_{equilibrium \: y^*} + \underbrace{a_1^t\le
 <p>For the case of a first-order difference equation, we can distinguish the following cases:</p>
 <ul>
 <li><p>if <span class="math inline">\(|a_1|&lt;1\)</span>, then the complementary function will converge to zero and <span class="math inline">\(y_t\)</span> will approach the particular solution <span class="math inline">\(y^*\)</span></p></li>
-<li><p>if <span class="math inline">\(|a_1|&gt;1\)</span>, then the complementary function will grow exponentially or decay, and <span class="math inline">\(y_t\)</span> will thus never converge to the particular solution <span class="math inline">\(y^*\)</span></p></li>
+<li><p>if <span class="math inline">\(|a_1|&gt;1\)</span>, then the complementary function will diverge, and <span class="math inline">\(y_t\)</span> will thus not converge to the particular solution <span class="math inline">\(y^*\)</span> (unless <span class="math inline">\(y_0=y^*\)</span>)</p></li>
+<li><p>if <span class="math inline">\(a_1=-1\)</span>, then <span class="math inline">\(y_t\)</span> will forever alternate between two values (unless <span class="math inline">\(y_0=y^*\)</span>)</p></li>
 <li><p>if <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_0 \neq0\)</span>, then <span class="math inline">\(y_t\)</span> will grow linearly</p></li>
 <li><p>if <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_0 =0\)</span>, then <span class="math inline">\(y_t\)</span> will not grow or fall forever, but it will also not approach a unique equilibrium (so-called Lyapunov stability)</p></li>
 </ul>
-<p>To better understand the last two cases, note that if <span class="math inline">\(a_1=1\)</span>, a different (more general) approach to finding the particular solution is required: the so-called <em>method of undetermined coefficients</em>. This method consists of substituting a trial solution that contains undetermined coefficients into the difference equation and then attempting to solve for those coefficients. If the trial solution allows to pin down unique values for the coefficients, it constitutes a valid particular solution.</p>
+<p>To better understand the last two cases (with <span class="math inline">\(a_1=1\)</span>), note that if <span class="math inline">\(a_1=1\)</span>, a different (more general) approach to finding the particular solution is required: the so-called <em>method of undetermined coefficients</em>. This method consists of substituting a trial solution that contains undetermined coefficients into the difference equation and then attempting to solve for those coefficients. If the trial solution allows to pin down unique values for the coefficients, it constitutes a valid particular solution.</p>
 <p>In the case above where <span class="math inline">\(a_1 \neq 1\)</span>, we could have used the trial solution <span class="math inline">\(y_t=y_{t-1}=y^*\)</span> and then solve for <span class="math inline">\(y\)</span> to obtain <span class="math inline">\(\frac{a_0}{1-a_1}\)</span> as the particular solution. In the case where <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_0 \neq 0\)</span>, we can use the trial solution <span class="math inline">\(y^*=kt\)</span>, which is a growing equilibrium. This yields <span class="math inline">\(y_t = k(t-1) + a_0\)</span>, which solves for <span class="math inline">\(k=a_0\)</span>, so that we can conclude <span class="math inline">\(y^*=a_0t\)</span>. This explains why we obtain linear growth. If <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_0 =0\)</span>, we have <span class="math inline">\(y_t=y_{t-1}\)</span>, so that the equilibrium is given by the initial condition <span class="math inline">\(y_0\)</span>.</p>
 </section><section id="solution-of-a-linear-system-of-difference-equations" class="level2"><h2 class="anchored" data-anchor-id="solution-of-a-linear-system-of-difference-equations">Solution of a linear system of difference equations</h2>
 <p>The solution approach just introduced can be extended to <span class="math inline">\(N\)</span>-dimensional systems of linear difference equations of the form:</p>
 <p><span class="math display">\[
 y_t=a_0 + Ay_{t-1},  
 \]</span></p>
-<p>where <span class="math inline">\(y_t\)</span> is a <span class="math inline">\(1 \times N\)</span> column vector and <span class="math inline">\(A\)</span> an <span class="math inline">\(N \times N\)</span> square matrix called the <em>coefficient matrix</em>.</p>
+<p>where <span class="math inline">\(y_t\)</span> and <span class="math inline">\(a_0\)</span> are <span class="math inline">\(N \times 1\)</span> column vectors and <span class="math inline">\(A\)</span> an <span class="math inline">\(N \times N\)</span> square matrix called the <em>coefficient matrix</em>.</p>
 <p>If the inverse <span class="math inline">\((I-A)^{-1}\)</span> exists, which requires <span class="math inline">\(det(I-A) \neq 0\)</span>, the solution will be of the form:</p>
 <p><span class="math display">\[
 y_t= \underbrace{(I-A)^{-1}a_0}_{y^*} + A^t[y_0- \underbrace{(I-A)^{-1}a_0}_{y^*}].
 \]</span></p>
 <p>The problem with this generic solution is that it is difficult to assess what is going on: the dynamics of any variable in <span class="math inline">\(y_t\)</span> will depend on a lengthy combination of the parameters in <span class="math inline">\(A\)</span> that result from repeated matrix multiplication (<span class="math inline">\(A^t=A\times A\times A\times A...\)</span>). This makes it impossible to assess whether the system converges to the particular solution. To address this problem, we can use a tool from linear algebra called <em>matrix diagonalisation</em>. Under certain conditions, a matrix <span class="math inline">\(A\)</span> can be decomposed into the product of three matrices in which the matrix in the middle is diagonal. As we will see, this trick has a useful application to our problem.</p>
-<p>A matrix <span class="math inline">\(A\)</span> is diagonalisable if there is a diagonal matrix <span class="math inline">\(D\)</span> and an invertible matrix <span class="math inline">\(P\)</span> such that <span class="math inline">\(A=PDP^{-1}\)</span>. A major advantage of this decomposition is the following property: <span class="math inline">\(A^n = (PDP^{-1})^n = PD^nP^{-1}\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Thus, the <span class="math inline">\(nth\)</span> power of the matrix <span class="math inline">\(A\)</span>, which typically yields very cumbersome expressions, simplifies to <span class="math inline">\(PD^nP^{-1}\)</span>, where the <span class="math inline">\(nth\)</span> power of <span class="math inline">\(D\)</span> is simply applied to each individual element on the main diagonal thanks to <span class="math inline">\(D\)</span> being a diagonal matrix. As a result, diagonalisation allows us to write the complementary function in the solution to a system of difference equations as: <span class="math inline">\(PD^tP^{-1}y_0\)</span>. We can further define a vector of arbitrary constants <span class="math inline">\(c=P^{-1}y_0\)</span> so that the complementary function becomes <span class="math inline">\(PD^tc\)</span>. The solution then takes the form <span class="math inline">\(y_t = y^* + PD^tP^{-1}[y_0- y^*] = y^* + PD^tc\)</span></p>
+<p>A matrix <span class="math inline">\(A\)</span> is diagonalisable if there is a diagonal matrix <span class="math inline">\(D\)</span> and an invertible matrix <span class="math inline">\(P\)</span> such that <span class="math inline">\(A=PDP^{-1}\)</span>. A major advantage of this decomposition is the following property: <span class="math inline">\(A^n = (PDP^{-1})^n = PD^nP^{-1}\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Thus, the <span class="math inline">\(nth\)</span> power of the matrix <span class="math inline">\(A\)</span>, which typically yields very cumbersome expressions, simplifies to <span class="math inline">\(PD^nP^{-1}\)</span>, where the <span class="math inline">\(nth\)</span> power of <span class="math inline">\(D\)</span> is simply applied to each individual element on the main diagonal thanks to <span class="math inline">\(D\)</span> being a diagonal matrix. As a result, diagonalisation allows us to write the complementary function in the solution to a system of difference equations as: <span class="math inline">\(PD^tP^{-1}[y_0-y^*]\)</span>. We can further define a vector of arbitrary constants <span class="math inline">\(c=P^{-1}[y_0-y^*]\)</span> so that the complementary function becomes <span class="math inline">\(PD^tc\)</span>. The solution then takes the form <span class="math inline">\(y_t = y^* + PD^tP^{-1}[y_0- y^*] = y^* + PD^tc\)</span>.</p>
 <p>For the first variable in the system, the solution would be:</p>
 <p><span class="math display">\[
 y_{1t}=v_{11}c_1\lambda_1^t+v_{12}c_2\lambda_2^t + ...+ y_1^*,
 \]</span></p>
 <p>where <span class="math inline">\(v_j\)</span> are the column vectors of <span class="math inline">\(P\)</span> and <span class="math inline">\(\lambda_i\)</span> are the elements on the main diagonal of <span class="math inline">\(D\)</span>. The <span class="math inline">\(v_j\)</span> are called the <em>eigenvectors</em> of the matrix <span class="math inline">\(A\)</span> and the <span class="math inline">\(\lambda_i\)</span> are its <em>eigenvalues</em> (more about them in a second). From this representation of the solution, the nature of the dynamics can easily be determined by looking at the eigenvalue <span class="math inline">\(\lambda\)</span> that is largest in absolute terms. This is also called the ‘dominant eigenvalue’. Only if the dominant eigenvalue is <span class="math inline">\(|\lambda|&lt;1\)</span> will the system converge to <span class="math inline">\(y^*\)</span>. The elements <span class="math inline">\(v_{ij}\)</span> of the eigenvectors act as multipliers on the eigenvalues and can thus switch off certain eigenvalues (if they happen to be zero) or amplify their dynamics both into the positive and negative domain (depending on their algebraic sign).</p>
-<p>How can the diagonal matrix <span class="math inline">\(D\)</span> be found? Notice that <span class="math inline">\(AP=PD\)</span> can also be written as <span class="math inline">\(Av=\lambda v\)</span>. We can then write <span class="math inline">\(v(A-\lambda I)=0\)</span>. We want to find the solutions of this linear system other than <span class="math inline">\(v = 0\)</span> (we don’t want the eigenvectors to be zero vectors, otherwise the solution to the dynamic system presented above wouldn’t work). This requires the determinant of the matrix <span class="math inline">\(A-\lambda I\)</span> to become zero, i.e.&nbsp;<span class="math inline">\(det(A-\lambda I)=0\)</span>. Note that then there will be an infinite number of solutions for the eigenvectors.</p>
+<p>How can the diagonal matrix <span class="math inline">\(D\)</span> be found? Notice that <span class="math inline">\(AP=PD\)</span> can also be written as <span class="math inline">\(Av=\lambda v\)</span>. We can then write <span class="math inline">\((A-\lambda I)v=0\)</span>. We want to find the solutions of this linear system other than <span class="math inline">\(v = 0\)</span> (we don’t want the eigenvectors to be zero vectors, otherwise the solution to the dynamic system presented above wouldn’t work). This requires the determinant of the matrix <span class="math inline">\(A-\lambda I\)</span> to become zero, i.e.&nbsp;<span class="math inline">\(det(A-\lambda I)=0\)</span>. Note that then there will be an infinite number of solutions for the eigenvectors.</p>
 <p>Let’s consider an example. Let <span class="math inline">\(a_0=0\)</span> for simplicity, so that the dynamic system is <span class="math inline">\(y_t = Ay_{t-1}\)</span>. Let the matrix <span class="math inline">\(A\)</span> be given by: <span class="math display">\[A=\begin{bmatrix}7 &amp; -15 \\ 2 &amp; -4 \end{bmatrix}.\]</span></p>
 <p>Then</p>
 <p><span class="math display">\[A-\lambda I =\begin{bmatrix}7 - \lambda &amp; -15 \\ 2 &amp; -4 - \lambda \end{bmatrix}\]</span></p>
 <p>and</p>
 <p><span class="math display">\[det(A-\lambda I)=(7-\lambda)(-4-\lambda)+30=\lambda^2 - 3\lambda +2=0.\]</span></p>
 <p>This second-order polynomial solves for <span class="math inline">\(\lambda_1=2\)</span> and <span class="math inline">\(\lambda_2=1\)</span>, which will be the elements on the diagonal of <span class="math inline">\(D\)</span>.</p>
-<p>To find <span class="math inline">\(v_j\)</span>, substitute the <span class="math inline">\(\lambda_i\)</span> into <span class="math inline">\(v_j(A-\lambda_iI)=0\)</span>. For <span class="math inline">\(\lambda_1=2\)</span>, we get <span class="math inline">\(5v_{11}- 15v_{21}=0\)</span> and <span class="math inline">\(2v_{11}- 6v_{21}=0\)</span>, yielding the eigenvector <span class="math inline">\(v_1=\begin{bmatrix} 3 \\ 1\end{bmatrix}\)</span>. However, any scalar multiple of this eigenvector (other than zero) is admissible. It is thus common to normalise the eigenvectors by dividing through one of its elements. Dividing through by the first element yields the normalised eigenvector <span class="math inline">\(v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}\)</span>.</p>
+<p>To find the eigenvectors <span class="math inline">\(v_i\)</span>, substitute the <span class="math inline">\(\lambda_i\)</span> into <span class="math inline">\((A-\lambda_iI)v_i=0\)</span>. For <span class="math inline">\(\lambda_1=2\)</span>, we get <span class="math inline">\(5v_{11}- 15v_{21}=0\)</span> and <span class="math inline">\(2v_{11}- 6v_{21}=0\)</span>, yielding the eigenvector <span class="math inline">\(v_1=\begin{bmatrix} 3 \\ 1\end{bmatrix}\)</span>. However, any scalar multiple of this eigenvector (other than zero) is admissible. It is thus common to normalise the eigenvectors by dividing through one of its elements. Dividing through by the first element yields the normalised eigenvector <span class="math inline">\(v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}\)</span>.</p>
 <p>For <span class="math inline">\(\lambda_2=1\)</span>, this yields <span class="math inline">\(6v_{12}- 15v_{22}=0\)</span> and <span class="math inline">\(2v_{12}-5v_{22}=0\)</span> from which we can deduce that <span class="math inline">\(v_2=\begin{bmatrix} 5 \\ 2\end{bmatrix}\)</span>. The normalised eigenvector is <span class="math inline">\(v_2=\begin{bmatrix} 1 \\ 0.4 \end{bmatrix}\)</span>.</p>
 <p>Of course, you can also perform these calculations in <em>R</em> or <em>Python</em>:</p>
 <div class="cell">
@@ -716,9 +717,9 @@ y_{2t} = \frac{1}{3}c_{1}2^t + 0.4c_{2}1^t.
 <ul>
 <li><p>since the dominant eigenvalue <span class="math inline">\(\lambda_1=2\)</span> is larger than one, we know that the system is unstable</p></li>
 <li><p>since both elements in the dominant eigenvector <span class="math inline">\(v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}\)</span> are non-zero, both variables in the system will be driven by that dominant eigenvalue</p></li>
-<li><p>since both variables will grow or decay at the same rate, their ratio will be constant as <span class="math inline">\(t \rightarrow \infty\)</span> and will approach a value that is given by the ratio of the elements in the dominant eigenvector</p></li>
+<li><p>since both variables will asymptotically grow or decay at the same rate, their ratio will converge to a constant value as <span class="math inline">\(t \rightarrow \infty\)</span> that is given by the ratio of the elements in the dominant eigenvector</p></li>
 </ul>
-<p>To see the last point, observe that in <span class="math inline">\(\frac{y_{2t}}{y_{1t}}=\frac{\frac{1}{3}c_{1}2^t + 0.4c_{2}1^t}{c_{1}2^t + c_{2}1^t}\)</span> the first terms in the numerator and denominator, respectively, quickly dominate the second terms as <span class="math inline">\(t \rightarrow \infty\)</span> (you can show this formally using <a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule">L’Hopital’s rule</a>). Thus, <span class="math inline">\(\frac{y_{2t}}{y_{1t}}\)</span> will approach <span class="math inline">\(\frac{1}{3}\)</span> as <span class="math inline">\(t \rightarrow \infty\)</span>. From an economic point of view, the systems thus displays a form of <em>balanced growth</em>, where both variables grow exponentially at the same rate.</p>
+<p>To see the last point, observe that in <span class="math inline">\(\frac{y_{2t}}{y_{1t}}=\frac{\frac{1}{3}c_{1}2^t + 0.4c_{2}1^t}{c_{1}2^t + c_{2}1^t}\)</span> the first terms in the numerator and denominator, respectively, quickly dominate the second terms as <span class="math inline">\(t \rightarrow \infty\)</span> (you can show this formally using <a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule">L’Hopital’s rule</a>). Thus, <span class="math inline">\(\frac{y_{2t}}{y_{1t}}\)</span> will approach <span class="math inline">\(\frac{1}{3}\)</span> as <span class="math inline">\(t \rightarrow \infty\)</span>. From an economic point of view, the system thus displays a form of <em>balanced growth</em>, where both variables grow exponentially at the same rate.</p>
 <p>Let us simulate the system and compare the results for, say, <span class="math inline">\(t=10\)</span> with the analytical solution:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Set number of periods for which you want to simulate</span></span>
@@ -744,9 +745,8 @@ y_{2t} = \frac{1}{3}c_{1}2^t + 0.4c_{2}1^t.
 </div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Find arbitrary constants: c=(P^-1)*y0</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/friendly/matlib">matlib</a></span><span class="op">)</span></span>
 <span><span class="va">y0</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">y1</span><span class="op">[</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">]</span>,<span class="va">y2</span><span class="op">[</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">]</span><span class="op">)</span>  <span class="co"># create vector with initial conditions y0</span></span>
-<span><span class="va">c</span><span class="op">=</span><span class="fu"><a href="http://friendly.github.io/matlib/reference/Inverse.html">inv</a></span><span class="op">(</span><span class="va">evecs_norm</span><span class="op">)</span><span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span><span class="va">y0</span></span>
+<span><span class="va">c</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/solve.html">solve</a></span><span class="op">(</span><span class="va">evecs_norm</span><span class="op">)</span><span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span><span class="va">y0</span></span>
 <span><span class="va">c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1]
@@ -811,7 +811,7 @@ y_{2t} = \frac{1}{3}c_{1}2^t + 0.4c_{2}1^t.
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    y2[t] <span class="op">=</span> J[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">*</span> y1[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> J[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">*</span> y2[t <span class="op">-</span> <span class="dv">1</span>]</span>
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot dynamics of y1</span></span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(Q), y1, color<span class="op">=</span><span class="st">'b'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">15</span>), y1[:<span class="dv">15</span>], color<span class="op">=</span><span class="st">'b'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Time'</span>)</span>
 <span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y1'</span>)</span>
 <span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Dynamics of y1'</span>)</span>
@@ -863,7 +863,7 @@ A = \begin{bmatrix} \frac{\partial C_t}{\partial C_{t-1}}&amp; \frac{\partial C_
 \]</span></p>
 <p>The characteristic polynomial yielding the eigenvalues of <span class="math inline">\(A\)</span> is</p>
 <p><span class="math display">\[\lambda^2-\lambda c_1(1+\beta)+\beta c_1=0,\]</span></p>
-<p>where <span class="math inline">\(c_1(1+\beta) =tr(J)\)</span> and <span class="math inline">\(\beta c_1 = det(J)\)</span>.</p>
+<p>where <span class="math inline">\(c_1(1+\beta) =tr(A)\)</span> and <span class="math inline">\(\beta c_1 = det(A)\)</span>.</p>
 <p>Thus we have</p>
 <p><span class="math display">\[
 \lambda_{1,2} = \frac{c_1(1+\beta) \pm \sqrt{[c_1(1+\beta)]^2-4\beta c_1}}{2}.
@@ -912,7 +912,7 @@ A = \begin{bmatrix} \frac{\partial C_t}{\partial C_{t-1}}&amp; \frac{\partial C_
 <span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>evals, evecs <span class="op">=</span> np.linalg.eig(A)</span>
 <span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evals)</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evecs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -923,7 +923,7 @@ A = \begin{bmatrix} \frac{\partial C_t}{\partial C_{t-1}}&amp; \frac{\partial C_
 <p><span class="math display">\[
 \lambda_{1,2} = \frac{-b \pm \sqrt{b^2-4c}}{2}=\frac{-b \pm \sqrt{4c-b^2}\sqrt{-1}}{2} =\frac{-b \pm \sqrt{4c-b^2}i}{2},
 \]</span></p>
-<p>where <span class="math inline">\(i=\sqrt{-1}\)</span> is the imaginary number. The expression can also be written as:</p>
+<p>where <span class="math inline">\(i=\sqrt{-1}\)</span> is the imaginary unit. The expression can also be written as:</p>
 <p><span class="math display">\[
 \lambda_{1,2} = \frac{-b}{2} \pm \frac{\sqrt{4c-b^2}}{2}i = h \pm mi,
 \]</span></p>
@@ -988,7 +988,7 @@ A = \begin{bmatrix} \frac{\partial C_t}{\partial C_{t-1}}&amp; \frac{\partial C_
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>evals, evecs <span class="op">=</span> np.linalg.eig(A)</span>
 <span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evals)</span>
-<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evecs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1077,19 +1077,20 @@ A = \begin{bmatrix} \frac{\partial C_t}{\partial C_{t-1}}&amp; \frac{\partial C_
 \]</span> <span class="math display">\[
 \cos\theta=\frac{h}{R},
 \]</span></p>
-<p>where <span class="math inline">\(\theta=\arcsin (\frac{m}{R}) =\arccos (\frac{h}{R})=\arctan(\frac{m}{h})\)</span></p>
+<p>where <span class="math inline">\(\theta=\arccos (\frac{h}{R})\)</span>.</p>
 <p>Thus, we can write the complex eigenvalue also as:</p>
 <p><span class="math display">\[
 \lambda_{1,2}=R(\cos\theta \pm \sin\theta \times i).
 \]</span></p>
-<p>By De Moivre’s theorem, we have <span class="math inline">\((\cos\theta \pm \sin\theta \times i)^t=(\cos\theta t \pm \sin\theta t \times i)\)</span>. Thus, the solution to a dynamic system that exhibits complex eigenvalues will be of the form:</p>
+<p>By De Moivre’s theorem, we have <span class="math inline">\((\cos\theta \pm \sin\theta \times i)^t=(\cos\theta t \pm \sin\theta t \times i)\)</span>. As complex eigenvalues come in conjugate pairs, the imaginary parts cancel when the two corresponding terms in the solution are added up. The solution to a two-dimensional system that exhibits complex eigenvalues can thus be written in terms of real numbers only:</p>
 <p><span class="math display">\[
-y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
+y_{1t}=v_{11}c_1\lambda_1^t + v_{12}c_2\lambda_2^t + y^*_1= R^t(k_1\cos\theta t + k_2\sin\theta t) + y^*_1,
 \]</span></p>
+<p>where <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_2\)</span> are real constants that depend on the eigenvectors and the initial conditions.</p>
 <p>From this solution we can again deduce key information about the dynamics of the system based on the (complex) eigenvalues:</p>
 <ul>
 <li>stability will depend on the modulus: for <span class="math inline">\(R&lt;1\)</span> the system will be stable, for <span class="math inline">\(R&gt;1\)</span> it will be unstable</li>
-<li>from the nature of the trigonometric functions <span class="math inline">\(\sin(\theta t)\)</span> and <span class="math inline">\(\cos(\theta t)\)</span>, we know that system will exhibit periodic cyclical dynamics as <span class="math inline">\(t\)</span> increases</li>
+<li>from the nature of the trigonometric functions <span class="math inline">\(\sin(\theta t)\)</span> and <span class="math inline">\(\cos(\theta t)\)</span>, we know that the system will exhibit periodic cyclical dynamics as <span class="math inline">\(t\)</span> increases</li>
 <li>the length of the cycles will be given by <span class="math inline">\(L=\frac{2\pi}{\theta}\)</span> and the frequency by <span class="math inline">\(F=1/L=\frac{\theta}{2\pi}\)</span>
 </li>
 <li>the amplitude of the cycles will depend on the elements of the eigenvectors, the initial conditions, and <span class="math inline">\(R\)</span>.</li>
@@ -1123,9 +1124,9 @@ y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
 <span></span>
 <span><span class="co">#Solve this system recursively based on the initialisation</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">t</span> <span class="kw">in</span> <span class="fl">2</span><span class="op">:</span><span class="va">Q</span><span class="op">)</span><span class="op">{</span></span>
-<span>    <span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">c1</span><span class="op">*</span><span class="op">(</span><span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">G0</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span><span class="op">)</span></span>
-<span>    <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">beta</span><span class="op">*</span><span class="op">(</span><span class="va">c1</span><span class="op">*</span><span class="op">(</span><span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">G0</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span> <span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span>  <span class="op">}</span> <span class="co"># close t1me loop</span></span>
+<span>    <span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">c1</span><span class="op">*</span><span class="op">(</span><span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">G0</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span>    <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">beta</span><span class="op">*</span><span class="op">(</span><span class="va">c1</span><span class="op">*</span><span class="op">(</span><span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">I</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">G0</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span> <span class="va">C</span><span class="op">[</span><span class="fl">1</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">}</span> <span class="co"># close time loop</span></span>
 <span></span>
 <span><span class="co"># Calculate output</span></span>
 <span><span class="va">Y</span><span class="op">=</span><span class="va">C</span><span class="op">+</span><span class="va">G0</span><span class="op">+</span><span class="va">I</span></span>
@@ -1173,8 +1174,8 @@ y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
 <span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Solve the system recursively based on the initialization</span></span>
 <span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, Q):</span>
-<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>    C[<span class="dv">0</span>, t] <span class="op">=</span> c1 <span class="op">*</span> (C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> I[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> G0[<span class="dv">0</span>, t])</span>
-<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>    I[<span class="dv">0</span>, t] <span class="op">=</span> beta <span class="op">*</span> (c1 <span class="op">*</span> (C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> I[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> G0[<span class="dv">0</span>, t]) <span class="op">-</span> C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>    C[<span class="dv">0</span>, t] <span class="op">=</span> c1 <span class="op">*</span> (C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> I[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> G0[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>    I[<span class="dv">0</span>, t] <span class="op">=</span> beta <span class="op">*</span> (c1 <span class="op">*</span> (C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> I[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> G0[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>]) <span class="op">-</span> C[<span class="dv">0</span>, t <span class="op">-</span> <span class="dv">1</span>])</span>
 <span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate output</span></span>
 <span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> C <span class="op">+</span> G0 <span class="op">+</span> I</span>
@@ -1190,23 +1191,25 @@ y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
 </div>
 </div>
 <p>You can see that the model generates cycles with a length (from peak/trough to peak/trough) of around 7.5 periods. Since the modulus is <span class="math inline">\(R&lt;1\)</span>, the system is stable and eventually converges to the equilibrium. This type of cyclical dynamics is called <em>damped oscillations</em>.</p>
-<p>A general condition for stability of 2D systems with complex eigenvalues can be derived by making use of the fact that <span class="math inline">\(R=\sqrt{h^2+m^2}= \sqrt{ \left( \frac{b}{2} \right) ^2 + \left(\frac{\sqrt{4c-b^2}}{2} \right)^2} = \sqrt{c}\)</span>, where <span class="math inline">\(b=tr(J)\)</span> and <span class="math inline">\(c=det(J)\)</span>.</p>
-<p>Applied to the modulus of the Samuelson model, this yields <span class="math inline">\(R=\sqrt{det(J)}=\sqrt{\beta c_1}\)</span>. Thus, the stability condition is:</p>
+<p>A general condition for stability of 2D systems with complex eigenvalues can be derived by making use of the fact that <span class="math inline">\(R=\sqrt{h^2+m^2}= \sqrt{ \left( \frac{b}{2} \right) ^2 + \left(\frac{\sqrt{4c-b^2}}{2} \right)^2} = \sqrt{c}\)</span>, where <span class="math inline">\(b=-tr(A)\)</span> and <span class="math inline">\(c=det(A)\)</span>.</p>
+<p>Applied to the modulus of the Samuelson model, this yields <span class="math inline">\(R=\sqrt{det(A)}=\sqrt{\beta c_1}\)</span>. Thus, the stability condition is:</p>
 <p><span class="math display">\[\beta c_1&lt;1.\]</span></p>
-<p>The following code generates a multi-region plot that displays the condition for cycles and the stability condition in the <span class="math inline">\((\beta, c_1)\)</span>-space:</p>
+<p>This condition holds for the case of complex eigenvalues. In general, a 2D system (with real or complex eigenvalues) is stable if three conditions are satisfied: <span class="math inline">\(1+tr(A)+det(A)&gt;0\)</span>, <span class="math inline">\(1-tr(A)+det(A)&gt;0\)</span>, and <span class="math inline">\(1-det(A)&gt;0\)</span> (see <span class="citation" data-cites="Gandolfo2009">Gandolfo (<a href="#ref-Gandolfo2009" role="doc-biblioref">2009</a>)</span>). In the Samuelson model, the first condition is always satisfied and the third one is <span class="math inline">\(\beta c_1&lt;1\)</span>. The second condition becomes <span class="math inline">\(1-c_1(1+\beta)+\beta c_1 = 1-c_1&gt;0\)</span>. Thus, stability also requires the marginal propensity to consume to be smaller than unity:</p>
+<p><span class="math display">\[c_1&lt;1.\]</span></p>
+<p>The following code generates a multi-region plot that displays the condition for cycles and the stability conditions in the <span class="math inline">\((\beta, c_1)\)</span>-space, restricted to <span class="math inline">\(c_1&lt;1\)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Create function for cycle condition: c1 &lt; (4*beta)/(1+beta)^2</span></span>
 <span><span class="va">cyc</span> <span class="op">=</span> <span class="kw">function</span> <span class="op">(</span><span class="va">beta</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="op">(</span><span class="fl">4</span><span class="op">*</span><span class="va">beta</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">beta</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="co"># Create function for stability condition: c1 &lt; 1/beta</span></span>
+<span><span class="co"># Create function for stability condition: c1 &lt; 1/beta (in addition to c1 &lt; 1)</span></span>
 <span><span class="va">stab</span> <span class="op">=</span> <span class="kw">function</span> <span class="op">(</span><span class="va">beta</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fl">1</span><span class="op">/</span><span class="va">beta</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="co"># Set upper display limit for c1 </span></span>
-<span><span class="va">ymax</span> <span class="op">=</span> <span class="fl">1.5</span></span>
+<span><span class="co"># Set upper display limit for c1 (for c1 &gt; 1, the model is unstable for any beta)</span></span>
+<span><span class="va">ymax</span> <span class="op">=</span> <span class="fl">1</span></span>
 <span></span>
 <span><span class="co"># Build a beta-grid </span></span>
 <span><span class="va">beta_left</span>  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.001</span>, <span class="fl">1</span>, length.out <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span>
@@ -1247,13 +1250,14 @@ y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
 <span></span>
 <span><span class="co"># Overlay the boundary curves on top of the shading</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="va">cyc</span>, from <span class="op">=</span> <span class="fl">0.001</span>, to <span class="op">=</span> <span class="fl">5</span>, col <span class="op">=</span> <span class="fl">1</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, n <span class="op">=</span> <span class="fl">1000</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="va">stab</span>, from <span class="op">=</span> <span class="fl">0.001</span>, to <span class="op">=</span> <span class="fl">5</span>, col <span class="op">=</span> <span class="fl">2</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, n <span class="op">=</span> <span class="fl">1000</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="va">stab</span>, from <span class="op">=</span> <span class="fl">1</span>, to <span class="op">=</span> <span class="fl">5</span>, col <span class="op">=</span> <span class="fl">2</span>, lwd <span class="op">=</span> <span class="fl">1.5</span>, n <span class="op">=</span> <span class="fl">1000</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span> <span class="co"># stability condition c1 &lt; 1</span></span>
 <span></span>
 <span><span class="co"># Label each region directly in the plot</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">0.3</span>, <span class="fl">1.15</span>, <span class="st">"stable &amp;\nnon-cyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">0.23</span>, <span class="fl">0.88</span>, <span class="st">"stable &amp;\nnon-\ncyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">1.0</span>, <span class="fl">0.35</span>, <span class="st">"stable &amp;\ncyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">3.0</span>, <span class="fl">0.5</span>, <span class="st">"unstable &amp;\ncyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">4.0</span>, <span class="fl">1.15</span>, <span class="st">"unstable &amp;\nnon-cyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fl">4.0</span>, <span class="fl">0.85</span>, <span class="st">"unstable &amp;\nnon-cyclical"</span>, cex <span class="op">=</span> <span class="fl">0.65</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-stab-cycle-regions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-stab-cycle-regions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1289,47 +1293,47 @@ Figure&nbsp;9.1: Cycle and stability regions
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stab(beta):</span>
 <span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> beta</span>
 <span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Set upper display limit for c1 (stab() diverges as beta -&gt; 0, so the</span></span>
-<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a><span class="co"># stability boundary is clipped at this value for plotting purposes)</span></span>
-<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>ymax <span class="op">=</span> <span class="fl">1.5</span></span>
-<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the range of beta values</span></span>
-<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> np.linspace(<span class="fl">0.001</span>, <span class="dv">5</span>, <span class="dv">2000</span>)  <span class="co"># start from 0.001 to avoid division by zero</span></span>
-<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a>cyc_vals <span class="op">=</span> cyc(beta)</span>
-<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a>stab_vals <span class="op">=</span> np.minimum(stab(beta), ymax)  <span class="co"># clip near beta -&gt; 0</span></span>
-<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a>lower_env <span class="op">=</span> np.minimum(cyc_vals, stab_vals)  <span class="co"># boundary of "stable &amp; cyclical"</span></span>
-<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a>upper_env <span class="op">=</span> np.maximum(cyc_vals, stab_vals)  <span class="co"># boundary of "unstable &amp; non-cyclical"</span></span>
-<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb38-25"><a href="#cb38-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-26"><a href="#cb38-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: stable &amp; non-cyclical -- only for beta &lt;= 1 (between cyc and stab)</span></span>
-<span id="cb38-27"><a href="#cb38-27" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, cyc_vals, stab_vals, where<span class="op">=</span>(beta <span class="op">&lt;=</span> <span class="dv">1</span>), interpolate<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'0.92'</span>)</span>
-<span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: stable &amp; cyclical (below both curves, all beta)</span></span>
-<span id="cb38-30"><a href="#cb38-30" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, <span class="dv">0</span>, lower_env, color<span class="op">=</span><span class="st">'0.78'</span>)</span>
-<span id="cb38-31"><a href="#cb38-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-32"><a href="#cb38-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: unstable &amp; cyclical -- only for beta &gt;= 1 (between stab and cyc)</span></span>
-<span id="cb38-33"><a href="#cb38-33" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, stab_vals, cyc_vals, where<span class="op">=</span>(beta <span class="op">&gt;=</span> <span class="dv">1</span>), interpolate<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'0.60'</span>)</span>
-<span id="cb38-34"><a href="#cb38-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-35"><a href="#cb38-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: unstable &amp; non-cyclical (above both curves, all beta)</span></span>
-<span id="cb38-36"><a href="#cb38-36" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, upper_env, ymax, color<span class="op">=</span><span class="st">'0.45'</span>)</span>
-<span id="cb38-37"><a href="#cb38-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-38"><a href="#cb38-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Overlay the crisp boundary curves on top of the shading</span></span>
-<span id="cb38-39"><a href="#cb38-39" aria-hidden="true" tabindex="-1"></a>ax.plot(beta, cyc_vals, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
-<span id="cb38-40"><a href="#cb38-40" aria-hidden="true" tabindex="-1"></a>ax.plot(beta, stab_vals, color<span class="op">=</span><span class="st">'red'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Set upper display limit for c1 (for c1 &gt; 1, the model is unstable for any beta)</span></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>ymax <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the range of beta values</span></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> np.linspace(<span class="fl">0.001</span>, <span class="dv">5</span>, <span class="dv">2000</span>)  <span class="co"># start from 0.001 to avoid division by zero</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>cyc_vals <span class="op">=</span> cyc(beta)</span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a>stab_vals <span class="op">=</span> np.minimum(stab(beta), ymax)  <span class="co"># clip near beta -&gt; 0</span></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a>lower_env <span class="op">=</span> np.minimum(cyc_vals, stab_vals)  <span class="co"># boundary of "stable &amp; cyclical"</span></span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a>upper_env <span class="op">=</span> np.maximum(cyc_vals, stab_vals)  <span class="co"># boundary of "unstable &amp; non-cyclical"</span></span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-25"><a href="#cb38-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: stable &amp; non-cyclical -- only for beta &lt;= 1 (between cyc and stab)</span></span>
+<span id="cb38-26"><a href="#cb38-26" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, cyc_vals, stab_vals, where<span class="op">=</span>(beta <span class="op">&lt;=</span> <span class="dv">1</span>), interpolate<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'0.92'</span>)</span>
+<span id="cb38-27"><a href="#cb38-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: stable &amp; cyclical (below both curves, all beta)</span></span>
+<span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, <span class="dv">0</span>, lower_env, color<span class="op">=</span><span class="st">'0.78'</span>)</span>
+<span id="cb38-30"><a href="#cb38-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-31"><a href="#cb38-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: unstable &amp; cyclical -- only for beta &gt;= 1 (between stab and cyc)</span></span>
+<span id="cb38-32"><a href="#cb38-32" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, stab_vals, cyc_vals, where<span class="op">=</span>(beta <span class="op">&gt;=</span> <span class="dv">1</span>), interpolate<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'0.60'</span>)</span>
+<span id="cb38-33"><a href="#cb38-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-34"><a href="#cb38-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Region: unstable &amp; non-cyclical (above both curves, all beta)</span></span>
+<span id="cb38-35"><a href="#cb38-35" aria-hidden="true" tabindex="-1"></a>ax.fill_between(beta, upper_env, ymax, color<span class="op">=</span><span class="st">'0.45'</span>)</span>
+<span id="cb38-36"><a href="#cb38-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-37"><a href="#cb38-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Overlay the crisp boundary curves on top of the shading</span></span>
+<span id="cb38-38"><a href="#cb38-38" aria-hidden="true" tabindex="-1"></a>ax.plot(beta, cyc_vals, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb38-39"><a href="#cb38-39" aria-hidden="true" tabindex="-1"></a>ax.plot(beta[beta <span class="op">&gt;=</span> <span class="dv">1</span>], stab_vals[beta <span class="op">&gt;=</span> <span class="dv">1</span>], color<span class="op">=</span><span class="st">'red'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb38-40"><a href="#cb38-40" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)  <span class="co"># stability condition c1 &lt; 1</span></span>
 <span id="cb38-41"><a href="#cb38-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-42"><a href="#cb38-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Label each region directly in the plot</span></span>
-<span id="cb38-43"><a href="#cb38-43" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">0.3</span>, <span class="fl">1.15</span>, <span class="st">"stable &amp;</span><span class="ch">\n</span><span class="st">non-cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb38-43"><a href="#cb38-43" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">0.22</span>, <span class="fl">0.86</span>, <span class="st">"stable &amp;</span><span class="ch">\n</span><span class="st">non-</span><span class="ch">\n</span><span class="st">cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
 <span id="cb38-44"><a href="#cb38-44" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">1.0</span>, <span class="fl">0.35</span>, <span class="st">"stable &amp;</span><span class="ch">\n</span><span class="st">cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
 <span id="cb38-45"><a href="#cb38-45" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">3.0</span>, <span class="fl">0.5</span>, <span class="st">"unstable &amp;</span><span class="ch">\n</span><span class="st">cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
-<span id="cb38-46"><a href="#cb38-46" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">4.0</span>, <span class="fl">1.15</span>, <span class="st">"unstable &amp;</span><span class="ch">\n</span><span class="st">non-cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb38-46"><a href="#cb38-46" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">4.0</span>, <span class="fl">0.85</span>, <span class="st">"unstable &amp;</span><span class="ch">\n</span><span class="st">non-cyclical"</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ha<span class="op">=</span><span class="st">'center'</span>)</span>
 <span id="cb38-47"><a href="#cb38-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-48"><a href="#cb38-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Set labels and title</span></span>
 <span id="cb38-49"><a href="#cb38-49" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="vs">r'</span><span class="dv">$\b</span><span class="vs">eta</span><span class="dv">$</span><span class="vs">'</span>)</span>
 <span id="cb38-50"><a href="#cb38-50" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="vs">r'</span><span class="dv">$</span><span class="vs">c_1</span><span class="dv">$</span><span class="vs">'</span>)</span>
 <span id="cb38-51"><a href="#cb38-51" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb38-52"><a href="#cb38-52" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, ymax)</span>
+<span id="cb38-52"><a href="#cb38-52" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="fl">1.04</span> <span class="op">*</span> ymax)</span>
 <span id="cb38-53"><a href="#cb38-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-54"><a href="#cb38-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the plot</span></span>
 <span id="cb38-55"><a href="#cb38-55" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1337,7 +1341,7 @@ Figure&nbsp;9.1: Cycle and stability regions
 </div>
 </div>
 </div>
-<p>In <a href="#fig-stab-cycle-regions" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>, the cycle condition (black curve) and the stability condition (red curve) divide the <span class="math inline">\((\beta, c_1)\)</span>-space into the four regions. Below both curves the eigenvalues are complex with modulus below one, giving cyclical adjustment towards a stable equilibrium. Above both curves, the eigenvalues are real with the larger root above one (unstable, non-cyclical); between the curves for <span class="math inline">\(\beta&lt;1\)</span> they are real and below one in modulus (stable, non-cyclical); and between the curves for <span class="math inline">\(\beta&gt;1\)</span> they are complex with modulus above one (unstable, cyclical).</p>
+<p>In <a href="#fig-stab-cycle-regions" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>, the cycle condition (black curve) and the stability conditions <span class="math inline">\(\beta c_1&lt;1\)</span> (solid red curve) and <span class="math inline">\(c_1&lt;1\)</span> (dashed red line) divide the <span class="math inline">\((\beta, c_1)\)</span>-space into four regions. Below both curves, the eigenvalues are complex with modulus below one, giving cyclical adjustment towards a stable equilibrium. Above the cycle curve, the eigenvalues are real: for <span class="math inline">\(\beta&lt;1\)</span>, both are below one (stable, non-cyclical), whereas for <span class="math inline">\(\beta&gt;1\)</span>, the larger one is above one (unstable, non-cyclical). Between the two curves for <span class="math inline">\(\beta&gt;1\)</span>, the eigenvalues are complex with modulus above one (unstable, cyclical). For <span class="math inline">\(c_1&gt;1\)</span> (not shown), the model is unstable for any value of <span class="math inline">\(\beta\)</span>.</p>
 </section><section id="nonlinear-systems" class="level2"><h2 class="anchored" data-anchor-id="nonlinear-systems">Nonlinear systems</h2>
 <p>So far, we have analysed dynamic systems that are linear. However, in the more general case, a dynamic system may be nonlinear and of the form:</p>
 <p><span class="math display">\[
@@ -1346,7 +1350,7 @@ y_t=f(y_{t-1}).
 <p>An <span class="math inline">\(n\)</span>-dimensional nonlinear system may have multiple equilibria <span class="math inline">\(y^*\)</span>. To analyse the dynamic properties of such a system, we normally conduct a linear approximation in the neighbourhood of one of the equilibria. In that sense, the stability analysis of a nonlinear system has only local as opposed to global validity.</p>
 <p>Mathematically, linearisation around an equilibrium point can be done by conducting a first-order Taylor expansion around that equilibrium:</p>
 <p><span class="math display">\[
-y_t=f^i(y^*) + \sum_{j=1}^{n}\frac{\partial f^i(y^*)}{\partial y_{jt-1}}(y_{jt-1}-y_j^*),
+y_{it}\approx f^i(y^*) + \sum_{j=1}^{n}\frac{\partial f^i(y^*)}{\partial y_{jt-1}}(y_{jt-1}-y_j^*),
 \]</span></p>
 <p>where <span class="math inline">\(i=1,2,...,n\)</span>.</p>
 <p>This yields a linear version of the system that can be written as:</p>
@@ -1354,7 +1358,7 @@ y_t=f^i(y^*) + \sum_{j=1}^{n}\frac{\partial f^i(y^*)}{\partial y_{jt-1}}(y_{jt-1
 y_{t}=Ay_{t-1}+B,
 \]</span></p>
 <p>where <span class="math inline">\(A_{11}=\frac{\partial f^1(y^*)}{\partial y_{1t-1}}\)</span> and so forth.</p>
-<p>The matrix <span class="math inline">\(A\)</span> is the so-called <em>Jacobian matrix</em> of the system <span class="math inline">\(f(y_{t-1})\)</span> <em>evaluated at</em> <span class="math inline">\(y^*\)</span>. The Jacobian matrix collects all partial derivatives of the state variables <span class="math inline">\(y_t\)</span> with respect to each other, i.e.&nbsp;<span class="math inline">\(\frac{\partial y_{1t}}{\partial y_{1t-1}}\)</span>, <span class="math inline">\(\frac{\partial y_{1t}}{\partial y_{2t-1}}\)</span>, and so on.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The <em>linearised</em> Jacobian matrix <span class="math inline">\(A\)</span> can be obtained by plugging the equilibrium solutions for <span class="math inline">\(y^*\)</span> into the Jacobian.</p>
+<p>The matrix <span class="math inline">\(A\)</span> is the so-called <em>Jacobian matrix</em> of the system <span class="math inline">\(f(y_{t-1})\)</span> <em>evaluated at</em> <span class="math inline">\(y^*\)</span>. The Jacobian matrix collects all partial derivatives of the state variables <span class="math inline">\(y_t\)</span> with respect to their lagged values <span class="math inline">\(y_{t-1}\)</span>, i.e.&nbsp;<span class="math inline">\(\frac{\partial y_{1t}}{\partial y_{1t-1}}\)</span>, <span class="math inline">\(\frac{\partial y_{1t}}{\partial y_{2t-1}}\)</span>, and so on.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The <em>linearised</em> Jacobian matrix <span class="math inline">\(A\)</span> can be obtained by plugging the equilibrium solutions for <span class="math inline">\(y^*\)</span> into the Jacobian.</p>
 <p>In practice, this means that to analyse the local stability of a nonlinear system, one needs to:</p>
 <ul>
 <li>find the equilibrium solution <span class="math inline">\(y^*\)</span> whose neighbourhood you want to analyse</li>
@@ -1363,7 +1367,7 @@ y_{t}=Ay_{t-1}+B,
 <li>substitute <span class="math inline">\(y^*\)</span> into the Jacobian and analyse the resulting matrix.</li>
 </ul>
 <p>An example for the stability analysis of a simple two-dimensional nonlinear system can be found in <a href="a_ricardian_one_sector_model.html#sec-ricardo_1_analytical" class="quarto-xref"><span>Section 11.5</span></a>.</p>
-<p>From an modelling point of view, nonlinear dynamic systems are of considerable interest because they allow for richer dynamics. For example, under certain conditions, a nonlinear system with complex eigenvalues can generate a <em>limit cycle</em>, which is an endogenous cycle that continues indefinitely without external shocks. A second example are <em>chaotic</em> dynamics, which are seemingly random despite being generate by a deterministic system. Chaotic models also often displayed sensitivity to initial conditions, i.e.&nbsp;a form of path dependence.</p>
+<p>From a modelling point of view, nonlinear dynamic systems are of considerable interest because they allow for richer dynamics. For example, under certain conditions, a nonlinear system with complex eigenvalues can generate a <em>limit cycle</em>, which is an endogenous cycle that continues indefinitely without external shocks. A second example are <em>chaotic</em> dynamics, which are seemingly random despite being generated by a deterministic system. Chaotic models also often display sensitivity to initial conditions, i.e.&nbsp;a form of path dependence.</p>
 </section><section id="key-takeaways" class="level2"><h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
 <ul>
 <li>dynamic models are systems of difference (or differential) equations</li>
@@ -1386,7 +1390,7 @@ y_{t}=Ay_{t-1}+B,
 <li>Write your model as a system in the state variables only (with otherwise only exogenous parameters/variables)</li>
 <li>Find the steady state solutions to the state variables by setting <span class="math inline">\(y_t = y_{t-1}=y^*\)</span>
 </li>
-<li>Construct the Jacobian matrix of the system containing the partial derivatives of the state variables with respect to each other</li>
+<li>Construct the Jacobian matrix of the system containing the partial derivatives of the state variables with respect to their lagged values</li>
 <li>If the model has nonlinearities, plug the steady state solutions into the Jacobian matrix</li>
 <li>Check the stability of the system by relying on well-known stability conditions, e.g.&nbsp;those in <span class="citation" data-cites="Gandolfo2009">Gandolfo (<a href="#ref-Gandolfo2009" role="doc-biblioref">2009</a>)</span>
 </li>

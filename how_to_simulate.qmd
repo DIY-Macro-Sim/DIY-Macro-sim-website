@@ -303,7 +303,7 @@ $$
 C_t= c_1(C_{t-1} + I_{t-1} + G_0)
 $$ $$
 I_t= \beta[c_1(C_{t-1} + I_{t-1} + G_0) - C_{t-1}]
-$$ We can find the solution for output analytically by setting $x_t=x_{t-1}$ for all variables and then applying the method of substitution. This yields $Y^*=\frac{G_0}{1-c_1}$. The code below shows how to find this solution through simulation.
+$$ We can find the solution for output analytically by setting $x_t=x_{t-1}$ for all variables and then applying the method of substitution. This yields $Y^*=\frac{G_0}{1-c_1}$. The code below shows how to find this solution through simulation. Note that if government spending changes over time, it is its *lagged* value that enters the two recursive equations, as consumption depends on last period's income.
 
 ```{r howto_3}
 ### Simulate Samuelson 1939
@@ -337,8 +337,8 @@ G0[2,s:Q]=6     # scenario: permanent increase in government spending from G0=5 
 #Solve this system recursively based on the initialisation
 for (i in 1:S){
   for (t in 2:Q){
-    C[i,t] = c1*(C[i,t-1] + I[i,t-1] + G0[i,t])
-    I[i,t] = beta*(c1*(C[i,t-1] + I[i,t-1] + G0[i,t]) - C[i,t-1])
+    C[i,t] = c1*(C[i,t-1] + I[i,t-1] + G0[i,t-1])
+    I[i,t] = beta*(c1*(C[i,t-1] + I[i,t-1] + G0[i,t-1]) - C[i,t-1])
   } # close time loop
 }   # close scenarios loop
 
@@ -368,7 +368,8 @@ Q = 100
 S = 2
 
 # Set the period in which a shock or shift will occur
-s = 15
+# (Python is 0-based, so s = 14 is the 15th period, as in the R code)
+s = 14
 
 # Set fixed parameter values
 c1 = 0.8
@@ -383,13 +384,13 @@ I = np.ones((S, Q))
 G0 = np.ones((S, Q))*5 
 
 # Set parameter values for different scenarios
-G0[1, s:Q] = 6  # scenario: permanent increase in government spending from G0=5 to G0=6 from period s=15 onwards
+G0[1, s:Q] = 6  # scenario: permanent increase in government spending from G0=5 to G0=6 from the 15th period onwards
 
 # Solve this system recursively based on the initialization
 for i in range(S):
     for t in range(1, Q):
-        C[i, t] = c1 * (C[i, t - 1] + I[i, t - 1] + G0[i, t])
-        I[i, t] = beta * (c1 * (C[i, t - 1] + I[i, t - 1] + G0[i, t]) - 
+        C[i, t] = c1 * (C[i, t - 1] + I[i, t - 1] + G0[i, t - 1])
+        I[i, t] = beta * (c1 * (C[i, t - 1] + I[i, t - 1] + G0[i, t - 1]) - 
                           C[i, t - 1])
 
 # Calculate output
@@ -460,9 +461,9 @@ Finally, consider a plot for $C_t$ and $I_t$ with two separate axes:
 
 ```{r howto_7}
 # Time series chart of Samuelson (1939) model with separate axes for consumption and investment
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(C[1, 1:100], type="l", col=1, lwd=2, lty=1, xlab="Time", ylab="Y") 
 title(main="Consumption and Investment", cex=0.8)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(I[1, 1:100], type="l", col=1, lwd=2, lty=2, font.main=1, cex.main=1,ylab = '', axes=FALSE,
      xlab = '', ylim = range(I[1, 1:100]), cex=0.8)

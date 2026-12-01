@@ -250,7 +250,8 @@ Q = 300
 S = 4
 
 # Set period in which exogenous shift will occur
-q = 50
+# (Python is 0-based, so q = 49 is the 50th period, as in the R code)
+q = 49
 
 # Create (S x Q) matrices in which equilibrium solutions from different parameterizations will be stored
 omega = np.full((S, Q), 0.5)  # real wage
@@ -384,11 +385,11 @@ Tmin =10
 Tmax=100
 
 # Inflation and real wage in energy price shock scenario
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(100*p_hat[2, Tmin:Tmax], type="l", col=1, lwd=2, lty=1, xlab="Time", ylab=expression(hat(p))) 
 title(main="Wage and price inflation and real wage, energy price shock (scen. 2)", cex=0.8)
 lines(100*w_hat[2, Tmin:Tmax],lty=2, lwd=2)
 mtext(expression(hat(w)), side = 2, line = 3, at=12)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(omega[2, Tmin:Tmax], type="l", col=1, lwd=2, lty=3, font.main=1, cex.main=1,ylab = '', axes=FALSE,
      xlab = '', ylim = range(omega[2, Tmin:Tmax]), cex=0.8)
@@ -416,11 +417,11 @@ Tmin =30
 Tmax=80
 
 # Inflation and real wage in scenario 3
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(100*p_hat[3, Tmin:Tmax], type="l", col=1, lwd=2, lty=1, xlab="Time", ylab=expression(hat(p))) 
 title(main="Price and wage inflation and real wage, rise in target markup (scen. 3)", cex=0.8)
 lines(100*w_hat[3, Tmin:Tmax],lty=2, lwd=2)
 mtext(expression(hat(w)), side = 2, line = 3, at=7)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(omega[3, Tmin:Tmax], type="l", col=1, lwd=2, lty=3, font.main=1, cex.main=1,ylab = '', axes=FALSE,
      xlab = '', ylim = range(omega[3, Tmin:Tmax]), cex=0.8)
@@ -451,11 +452,11 @@ on which party initiates the conflict.
 #| fig-cap: Increase in target real wage of workers
 
 # Inflation and real wage in scenario 4
+par(mar = c(5, 4, 4, 4) + 0.3) # make space for second axis
 plot(100*p_hat[4, Tmin:Tmax], type="l", col=1, lwd=2, lty=1, xlab="Time", ylab=expression(hat(p)), ylim=range(100*p_hat[4, Tmin:Tmax], 100*w_hat[4, Tmin:Tmax])) 
 title(main="Price and wage inflation real wage, rise in target real wage (scen. 4)", cex=0.8)
 lines(100*w_hat[4, Tmin:Tmax],lty=2, lwd=2)
 mtext(expression(hat(w)), side = 2, line = 3, at=7.5)
-par(mar = c(5, 4, 4, 4) + 0.3)
 par(new = TRUE)
 plot(omega[4, Tmin:Tmax], type="l", col=1, lwd=2, lty=3, font.main=1, cex.main=1,ylab = '', axes=FALSE,
      xlab = '', ylim = range(omega[4, Tmin:Tmax]), cex=0.8)

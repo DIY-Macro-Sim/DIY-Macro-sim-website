@@ -17,11 +17,11 @@ $$y_0,$$ $$y_1 = a_0 + a_1 y_0,$$ $$y_2 = a_0 + a_1(a_0 + a_1 y_0) = a_0(a_1+1) 
 
 This is effectively the same approach we have used before to solve economic models via simulation.
 
-If $a_1\neq1$, the term $a_0\sum^{t-1}_{i=0} a_1^i$ is a convergent geometric series:
+If $a_1\neq1$, the term $a_0\sum^{t-1}_{i=0} a_1^i$ is a geometric series with the closed-form solution:
 
 $$a_0\sum^{t-1}_{i=0} a_1^i= a_0\frac{(1-a_1^t)}{1-a_1}.$$
 
-Thus, the solution thus takes the form: 
+The solution thus takes the form: 
 
 $$
 y_t = \frac{a_0(1-a_1^t)}{1-a_1} + a_1^ty_0 =\frac{a_0}{1-a_1} + a_1^t\left(y_0 - \frac{a_0}{1-a_1}\right).
@@ -42,13 +42,15 @@ For the case of a first-order difference equation, we can distinguish the follow
 
 -   if $|a_1|<1$, then the complementary function will converge to zero and $y_t$ will approach the particular solution $y^*$
 
--   if $|a_1|>1$, then the complementary function will grow exponentially or decay, and $y_t$ will thus never converge to the particular solution $y^*$
+-   if $|a_1|>1$, then the complementary function will diverge, and $y_t$ will thus not converge to the particular solution $y^*$ (unless $y_0=y^*$)
+
+-   if $a_1=-1$, then $y_t$ will forever alternate between two values (unless $y_0=y^*$)
 
 -   if $a_1=1$ and $a_0 \neq0$, then $y_t$ will grow linearly
 
 -   if $a_1=1$ and $a_0 =0$, then $y_t$ will not grow or fall forever, but it will also not approach a unique equilibrium (so-called Lyapunov stability)
 
-To better understand the last two cases, note that if $a_1=1$, a different (more general) approach to finding the particular solution is required: the so-called *method of undetermined coefficients*. This method consists of substituting a trial solution that contains undetermined coefficients into the difference equation and then attempting to solve for those coefficients. If the trial solution allows to pin down unique values for the coefficients, it constitutes a valid particular solution.
+To better understand the last two cases (with $a_1=1$), note that if $a_1=1$, a different (more general) approach to finding the particular solution is required: the so-called *method of undetermined coefficients*. This method consists of substituting a trial solution that contains undetermined coefficients into the difference equation and then attempting to solve for those coefficients. If the trial solution allows to pin down unique values for the coefficients, it constitutes a valid particular solution.
 
 In the case above where $a_1 \neq 1$, we could have used the trial solution $y_t=y_{t-1}=y^*$ and then solve for $y$ to obtain $\frac{a_0}{1-a_1}$ as the particular solution. In the case where $a_1=1$ and $a_0 \neq 0$, we can use the trial solution $y^*=kt$, which is a growing equilibrium. This yields $y_t = k(t-1) + a_0$, which solves for $k=a_0$, so that we can conclude $y^*=a_0t$. This explains why we obtain linear growth. If $a_1=1$ and $a_0 =0$, we have $y_t=y_{t-1}$, so that the equilibrium is given by the initial condition $y_0$.
 
@@ -60,7 +62,7 @@ $$
 y_t=a_0 + Ay_{t-1},  
 $$
 
-where $y_t$ is a $1 \times N$ column vector and $A$ an $N \times N$ square matrix called the *coefficient matrix*.
+where $y_t$ and $a_0$ are $N \times 1$ column vectors and $A$ an $N \times N$ square matrix called the *coefficient matrix*.
 
 If the inverse $(I-A)^{-1}$ exists, which requires $det(I-A) \neq 0$, the solution will be of the form:
 
@@ -70,7 +72,7 @@ $$
 
 The problem with this generic solution is that it is difficult to assess what is going on: the dynamics of any variable in $y_t$ will depend on a lengthy combination of the parameters in $A$ that result from repeated matrix multiplication ($A^t=A\times A\times A\times A...$). This makes it impossible to assess whether the system converges to the particular solution. To address this problem, we can use a tool from linear algebra called *matrix diagonalisation*. Under certain conditions, a matrix $A$ can be decomposed into the product of three matrices in which the matrix in the middle is diagonal. As we will see, this trick has a useful application to our problem.
 
-A matrix $A$ is diagonalisable if there is a diagonal matrix $D$ and an invertible matrix $P$ such that $A=PDP^{-1}$. A major advantage of this decomposition is the following property: $A^n = (PDP^{-1})^n = PD^nP^{-1}$.[^intro_stability_analysis-2] Thus, the $nth$ power of the matrix $A$, which typically yields very cumbersome expressions, simplifies to $PD^nP^{-1}$, where the $nth$ power of $D$ is simply applied to each individual element on the main diagonal thanks to $D$ being a diagonal matrix. As a result, diagonalisation allows us to write the complementary function in the solution to a system of difference equations as: $PD^tP^{-1}y_0$. We can further define a vector of arbitrary constants $c=P^{-1}y_0$ so that the complementary function becomes $PD^tc$. The solution then takes the form $y_t = y^* + PD^tP^{-1}[y_0- y^*] = y^* + PD^tc$
+A matrix $A$ is diagonalisable if there is a diagonal matrix $D$ and an invertible matrix $P$ such that $A=PDP^{-1}$. A major advantage of this decomposition is the following property: $A^n = (PDP^{-1})^n = PD^nP^{-1}$.[^intro_stability_analysis-2] Thus, the $nth$ power of the matrix $A$, which typically yields very cumbersome expressions, simplifies to $PD^nP^{-1}$, where the $nth$ power of $D$ is simply applied to each individual element on the main diagonal thanks to $D$ being a diagonal matrix. As a result, diagonalisation allows us to write the complementary function in the solution to a system of difference equations as: $PD^tP^{-1}[y_0-y^*]$. We can further define a vector of arbitrary constants $c=P^{-1}[y_0-y^*]$ so that the complementary function becomes $PD^tc$. The solution then takes the form $y_t = y^* + PD^tP^{-1}[y_0- y^*] = y^* + PD^tc$.
 
 For the first variable in the system, the solution would be:
 
@@ -82,7 +84,7 @@ $$
 
 where $v_j$ are the column vectors of $P$ and $\lambda_i$ are the elements on the main diagonal of $D$. The $v_j$ are called the *eigenvectors* of the matrix $A$ and the $\lambda_i$ are its *eigenvalues* (more about them in a second). From this representation of the solution, the nature of the dynamics can easily be determined by looking at the eigenvalue $\lambda$ that is largest in absolute terms. This is also called the 'dominant eigenvalue'. Only if the dominant eigenvalue is $|\lambda|<1$ will the system converge to $y^*$. The elements $v_{ij}$ of the eigenvectors act as multipliers on the eigenvalues and can thus switch off certain eigenvalues (if they happen to be zero) or amplify their dynamics both into the positive and negative domain (depending on their algebraic sign).
 
-How can the diagonal matrix $D$ be found? Notice that $AP=PD$ can also be written as $Av=\lambda v$. We can then write $v(A-\lambda I)=0$. We want to find the solutions of this linear system other than $v = 0$ (we don't want the eigenvectors to be zero vectors, otherwise the solution to the dynamic system presented above wouldn't work). This requires the determinant of the matrix $A-\lambda I$ to become zero, i.e. $det(A-\lambda I)=0$. Note that then there will be an infinite number of solutions for the eigenvectors.
+How can the diagonal matrix $D$ be found? Notice that $AP=PD$ can also be written as $Av=\lambda v$. We can then write $(A-\lambda I)v=0$. We want to find the solutions of this linear system other than $v = 0$ (we don't want the eigenvectors to be zero vectors, otherwise the solution to the dynamic system presented above wouldn't work). This requires the determinant of the matrix $A-\lambda I$ to become zero, i.e. $det(A-\lambda I)=0$. Note that then there will be an infinite number of solutions for the eigenvectors.
 
 Let's consider an example. Let $a_0=0$ for simplicity, so that the dynamic system is $y_t = Ay_{t-1}$. Let the matrix $A$ be given by:
 $$A=\begin{bmatrix}7 & -15 \\ 2 & -4 \end{bmatrix}.$$
@@ -97,7 +99,7 @@ $$det(A-\lambda I)=(7-\lambda)(-4-\lambda)+30=\lambda^2 - 3\lambda +2=0.$$
 
 This second-order polynomial solves for $\lambda_1=2$ and $\lambda_2=1$, which will be the elements on the diagonal of $D$.
 
-To find $v_j$, substitute the $\lambda_i$ into $v_j(A-\lambda_iI)=0$. For $\lambda_1=2$, we get $5v_{11}- 15v_{21}=0$ and $2v_{11}- 6v_{21}=0$, yielding the eigenvector $v_1=\begin{bmatrix} 3 \\ 1\end{bmatrix}$. However, any scalar multiple of this eigenvector (other than zero) is admissible. It is thus common to normalise the eigenvectors by dividing through one of its elements. Dividing through by the first element yields the normalised eigenvector $v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}$.
+To find the eigenvectors $v_i$, substitute the $\lambda_i$ into $(A-\lambda_iI)v_i=0$. For $\lambda_1=2$, we get $5v_{11}- 15v_{21}=0$ and $2v_{11}- 6v_{21}=0$, yielding the eigenvector $v_1=\begin{bmatrix} 3 \\ 1\end{bmatrix}$. However, any scalar multiple of this eigenvector (other than zero) is admissible. It is thus common to normalise the eigenvectors by dividing through one of its elements. Dividing through by the first element yields the normalised eigenvector $v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}$.
 
 For $\lambda_2=1$, this yields $6v_{12}- 15v_{22}=0$ and $2v_{12}-5v_{22}=0$ from which we can deduce that $v_2=\begin{bmatrix} 5 \\ 2\end{bmatrix}$. The normalised eigenvector is $v_2=\begin{bmatrix} 1 \\ 0.4 \end{bmatrix}$.
 
@@ -192,9 +194,9 @@ Before comparing these analytical results with those from a numerical simulation
 
 -   since both elements in the dominant eigenvector $v_1=\begin{bmatrix} 1 \\ \frac{1}{3} \end{bmatrix}$ are non-zero, both variables in the system will be driven by that dominant eigenvalue
 
--   since both variables will grow or decay at the same rate, their ratio will be constant as $t \rightarrow \infty$ and will approach a value that is given by the ratio of the elements in the dominant eigenvector
+-   since both variables will asymptotically grow or decay at the same rate, their ratio will converge to a constant value as $t \rightarrow \infty$ that is given by the ratio of the elements in the dominant eigenvector
 
-To see the last point, observe that in $\frac{y_{2t}}{y_{1t}}=\frac{\frac{1}{3}c_{1}2^t + 0.4c_{2}1^t}{c_{1}2^t + c_{2}1^t}$ the first terms in the numerator and denominator, respectively, quickly dominate the second terms as $t \rightarrow \infty$ (you can show this formally using [L'Hopital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule)). Thus, $\frac{y_{2t}}{y_{1t}}$ will approach $\frac{1}{3}$ as $t \rightarrow \infty$. From an economic point of view, the systems thus displays a form of *balanced growth*, where both variables grow exponentially at the same rate.
+To see the last point, observe that in $\frac{y_{2t}}{y_{1t}}=\frac{\frac{1}{3}c_{1}2^t + 0.4c_{2}1^t}{c_{1}2^t + c_{2}1^t}$ the first terms in the numerator and denominator, respectively, quickly dominate the second terms as $t \rightarrow \infty$ (you can show this formally using [L'Hopital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule)). Thus, $\frac{y_{2t}}{y_{1t}}$ will approach $\frac{1}{3}$ as $t \rightarrow \infty$. From an economic point of view, the system thus displays a form of *balanced growth*, where both variables grow exponentially at the same rate.
 
 Let us simulate the system and compare the results for, say, $t=10$ with the analytical solution:
 
@@ -217,9 +219,8 @@ plot(y1[1, 1:15],type="l", col=1, lwd=2, lty=1, xlab="Time", ylab="y1")
 title(main="", cex=0.8)
 
 # Find arbitrary constants: c=(P^-1)*y0
-library(matlib)
 y0=c(y1[1,1],y2[1,1])  # create vector with initial conditions y0
-c=inv(evecs_norm)%*%y0
+c=solve(evecs_norm)%*%y0
 c
 
 ## Compute solution manually for y2 at t=10 and compare with simulated solution
@@ -259,7 +260,7 @@ for t in range(1, Q):
     y2[t] = J[1, 0] * y1[t - 1] + J[1, 1] * y2[t - 1]
 
 # Plot dynamics of y1
-plt.plot(range(Q), y1, color='b', linewidth=2)
+plt.plot(range(15), y1[:15], color='b', linewidth=2)
 plt.xlabel('Time')
 plt.ylabel('y1')
 plt.title('Dynamics of y1')
@@ -320,7 +321,7 @@ The characteristic polynomial yielding the eigenvalues of $A$ is
 
 $$\lambda^2-\lambda c_1(1+\beta)+\beta c_1=0,$$
 
-where $c_1(1+\beta) =tr(J)$ and $\beta c_1 = det(J)$.
+where $c_1(1+\beta) =tr(A)$ and $\beta c_1 = det(A)$.
 
 Thus we have
 
@@ -368,7 +369,7 @@ A = np.array([[c1, c1],
 evals, evecs = np.linalg.eig(A)
 
 print(evals)
-print(evals)
+print(evecs)
 
 ```
 
@@ -384,7 +385,7 @@ $$
 \lambda_{1,2} = \frac{-b \pm \sqrt{b^2-4c}}{2}=\frac{-b \pm \sqrt{4c-b^2}\sqrt{-1}}{2} =\frac{-b \pm \sqrt{4c-b^2}i}{2}, 
 $$
 
-where $i=\sqrt{-1}$ is the imaginary number. The expression can also be written as:
+where $i=\sqrt{-1}$ is the imaginary unit. The expression can also be written as:
 
 $$
 \lambda_{1,2} = \frac{-b}{2} \pm \frac{\sqrt{4c-b^2}}{2}i = h \pm mi,
@@ -446,7 +447,7 @@ A = np.array([[c1, c1],
 evals, evecs = np.linalg.eig(A)
 
 print(evals)
-print(evals)
+print(evecs)
 
 ```
 
@@ -531,7 +532,7 @@ $$
 \cos\theta=\frac{h}{R},
 $$
 
-where $\theta=\arcsin (\frac{m}{R}) =\arccos (\frac{h}{R})=\arctan(\frac{m}{h})$
+where $\theta=\arccos (\frac{h}{R})$.
 
 Thus, we can write the complex eigenvalue also as:
 
@@ -539,16 +540,18 @@ $$
 \lambda_{1,2}=R(\cos\theta \pm \sin\theta \times i).
 $$
 
-By De Moivre's theorem, we have $(\cos\theta \pm \sin\theta \times i)^t=(\cos\theta t \pm \sin\theta t \times i)$. Thus, the solution to a dynamic system that exhibits complex eigenvalues will be of the form: 
+By De Moivre's theorem, we have $(\cos\theta \pm \sin\theta \times i)^t=(\cos\theta t \pm \sin\theta t \times i)$. As complex eigenvalues come in conjugate pairs, the imaginary parts cancel when the two corresponding terms in the solution are added up. The solution to a two-dimensional system that exhibits complex eigenvalues can thus be written in terms of real numbers only:
 
 $$
-y_{1t}=v_{11}c_1 R_1^t(\cos\theta_1 t \pm \sin\theta_1 t \times i) +...+ y^*_1.
+y_{1t}=v_{11}c_1\lambda_1^t + v_{12}c_2\lambda_2^t + y^*_1= R^t(k_1\cos\theta t + k_2\sin\theta t) + y^*_1,
 $$
+
+where $k_1$ and $k_2$ are real constants that depend on the eigenvectors and the initial conditions.
 
 From this solution we can again deduce key information about the dynamics of the system based on the (complex) eigenvalues:
 
 -   stability will depend on the modulus: for $R<1$ the system will be stable, for $R>1$ it will be unstable
--   from the nature of the trigonometric functions $\sin(\theta t)$ and $\cos(\theta t)$, we know that system will exhibit periodic cyclical dynamics as $t$ increases
+-   from the nature of the trigonometric functions $\sin(\theta t)$ and $\cos(\theta t)$, we know that the system will exhibit periodic cyclical dynamics as $t$ increases
 -   the length of the cycles will be given by $L=\frac{2\pi}{\theta}$ and the frequency by $F=1/L=\frac{\theta}{2\pi}$
 -   the amplitude of the cycles will depend on the elements of the eigenvectors, the initial conditions, and $R$.
 
@@ -578,9 +581,9 @@ G0=matrix(data=5, nrow=S, ncol=Q)
 
 #Solve this system recursively based on the initialisation
 for (t in 2:Q){
-    C[1,t] = c1*(C[1,t-1] + I[1,t-1] + G0[1,t])
-    I[1,t] = beta*(c1*(C[1,t-1] + I[1,t-1] + G0[1,t]) - C[1,t-1])
-  } # close t1me loop
+    C[1,t] = c1*(C[1,t-1] + I[1,t-1] + G0[1,t-1])
+    I[1,t] = beta*(c1*(C[1,t-1] + I[1,t-1] + G0[1,t-1]) - C[1,t-1])
+  } # close time loop
 
 # Calculate output
 Y=C+G0+I
@@ -618,8 +621,8 @@ G0 = np.full((S, Q), 5.0)
 
 # Solve the system recursively based on the initialization
 for t in range(1, Q):
-    C[0, t] = c1 * (C[0, t - 1] + I[0, t - 1] + G0[0, t])
-    I[0, t] = beta * (c1 * (C[0, t - 1] + I[0, t - 1] + G0[0, t]) - C[0, t - 1])
+    C[0, t] = c1 * (C[0, t - 1] + I[0, t - 1] + G0[0, t - 1])
+    I[0, t] = beta * (c1 * (C[0, t - 1] + I[0, t - 1] + G0[0, t - 1]) - C[0, t - 1])
 
 # Calculate output
 Y = C + G0 + I
@@ -638,13 +641,17 @@ plt.show()
 
 You can see that the model generates cycles with a length (from peak/trough to peak/trough) of around 7.5 periods. Since the modulus is $R<1$, the system is stable and eventually converges to the equilibrium. This type of cyclical dynamics is called *damped oscillations*.
 
-A general condition for stability of 2D systems with complex eigenvalues can be derived by making use of the fact that $R=\sqrt{h^2+m^2}= \sqrt{ \left( \frac{b}{2} \right) ^2 + \left(\frac{\sqrt{4c-b^2}}{2} \right)^2} = \sqrt{c}$, where $b=tr(J)$ and $c=det(J)$. 
+A general condition for stability of 2D systems with complex eigenvalues can be derived by making use of the fact that $R=\sqrt{h^2+m^2}= \sqrt{ \left( \frac{b}{2} \right) ^2 + \left(\frac{\sqrt{4c-b^2}}{2} \right)^2} = \sqrt{c}$, where $b=-tr(A)$ and $c=det(A)$. 
 
-Applied to the modulus of the Samuelson model, this yields $R=\sqrt{det(J)}=\sqrt{\beta c_1}$. Thus, the stability condition is:
+Applied to the modulus of the Samuelson model, this yields $R=\sqrt{det(A)}=\sqrt{\beta c_1}$. Thus, the stability condition is:
 
-$$\beta c_1<1.$$ 
+$$\beta c_1<1.$$
 
-The following code generates a multi-region plot that displays the condition for cycles and the stability condition in the $(\beta, c_1)$-space:
+This condition holds for the case of complex eigenvalues. In general, a 2D system (with real or complex eigenvalues) is stable if three conditions are satisfied: $1+tr(A)+det(A)>0$, $1-tr(A)+det(A)>0$, and $1-det(A)>0$ (see @Gandolfo2009). In the Samuelson model, the first condition is always satisfied and the third one is $\beta c_1<1$. The second condition becomes $1-c_1(1+\beta)+\beta c_1 = 1-c_1>0$. Thus, stability also requires the marginal propensity to consume to be smaller than unity:
+
+$$c_1<1.$$
+
+The following code generates a multi-region plot that displays the condition for cycles and the stability conditions in the $(\beta, c_1)$-space, restricted to $c_1<1$:
 
 ```{r}
 #| label: fig-stab-cycle-regions
@@ -655,13 +662,13 @@ cyc = function (beta) {
   (4*beta)/(1+beta)^2
 }
 
-# Create function for stability condition: c1 < 1/beta
+# Create function for stability condition: c1 < 1/beta (in addition to c1 < 1)
 stab = function (beta) {
   1/beta
 }
 
-# Set upper display limit for c1 
-ymax = 1.5
+# Set upper display limit for c1 (for c1 > 1, the model is unstable for any beta)
+ymax = 1
 
 # Build a beta-grid 
 beta_left  = seq(0.001, 1, length.out = 1000)
@@ -702,13 +709,14 @@ polygon(c(beta_grid, rev(beta_grid)),
 
 # Overlay the boundary curves on top of the shading
 curve(cyc, from = 0.001, to = 5, col = 1, lwd = 1.5, n = 1000, add = TRUE)
-curve(stab, from = 0.001, to = 5, col = 2, lwd = 1.5, n = 1000, add = TRUE)
+curve(stab, from = 1, to = 5, col = 2, lwd = 1.5, n = 1000, add = TRUE)
+abline(h = 1, col = 2, lty = 2, lwd = 1.5) # stability condition c1 < 1
 
 # Label each region directly in the plot
-text(0.3, 1.15, "stable &\nnon-cyclical", cex = 0.65)
+text(0.23, 0.88, "stable &\nnon-\ncyclical", cex = 0.65)
 text(1.0, 0.35, "stable &\ncyclical", cex = 0.65)
 text(3.0, 0.5, "unstable &\ncyclical", cex = 0.65)
-text(4.0, 1.15, "unstable &\nnon-cyclical", cex = 0.65)
+text(4.0, 0.85, "unstable &\nnon-cyclical", cex = 0.65)
 
 ```
 
@@ -730,9 +738,8 @@ def cyc(beta):
 def stab(beta):
     return 1 / beta
 
-# Set upper display limit for c1 (stab() diverges as beta -> 0, so the
-# stability boundary is clipped at this value for plotting purposes)
-ymax = 1.5
+# Set upper display limit for c1 (for c1 > 1, the model is unstable for any beta)
+ymax = 1
 
 # Define the range of beta values
 beta = np.linspace(0.001, 5, 2000)  # start from 0.001 to avoid division by zero
@@ -758,19 +765,20 @@ ax.fill_between(beta, upper_env, ymax, color='0.45')
 
 # Overlay the crisp boundary curves on top of the shading
 ax.plot(beta, cyc_vals, color='black', linewidth=1.5)
-ax.plot(beta, stab_vals, color='red', linewidth=1.5)
+ax.plot(beta[beta >= 1], stab_vals[beta >= 1], color='red', linewidth=1.5)
+ax.axhline(1, color='red', linestyle='--', linewidth=1.5)  # stability condition c1 < 1
 
 # Label each region directly in the plot
-ax.text(0.3, 1.15, "stable &\nnon-cyclical", fontsize=7, ha='center')
+ax.text(0.22, 0.86, "stable &\nnon-\ncyclical", fontsize=7, ha='center')
 ax.text(1.0, 0.35, "stable &\ncyclical", fontsize=7, ha='center')
 ax.text(3.0, 0.5, "unstable &\ncyclical", fontsize=7, ha='center')
-ax.text(4.0, 1.15, "unstable &\nnon-cyclical", fontsize=7, ha='center')
+ax.text(4.0, 0.85, "unstable &\nnon-cyclical", fontsize=7, ha='center')
 
 # Set labels and title
 ax.set_xlabel(r'$\beta$')
 ax.set_ylabel(r'$c_1$')
 ax.set_xlim(0, 5)
-ax.set_ylim(0, ymax)
+ax.set_ylim(0, 1.04 * ymax)
 
 # Display the plot
 plt.show()
@@ -779,7 +787,7 @@ plt.show()
 
 :::
 
-In @fig-stab-cycle-regions, the cycle condition (black curve) and the stability condition (red curve) divide the $(\beta, c_1)$-space into the four regions. Below both curves the eigenvalues are complex with modulus below one, giving cyclical adjustment towards a stable equilibrium. Above both curves, the eigenvalues are real with the larger root above one (unstable, non-cyclical); between the curves for $\beta<1$ they are real and below one in modulus (stable, non-cyclical); and between the curves for $\beta>1$ they are complex with modulus above one (unstable, cyclical).
+In @fig-stab-cycle-regions, the cycle condition (black curve) and the stability conditions $\beta c_1<1$ (solid red curve) and $c_1<1$ (dashed red line) divide the $(\beta, c_1)$-space into four regions. Below both curves, the eigenvalues are complex with modulus below one, giving cyclical adjustment towards a stable equilibrium. Above the cycle curve, the eigenvalues are real: for $\beta<1$, both are below one (stable, non-cyclical), whereas for $\beta>1$, the larger one is above one (unstable, non-cyclical). Between the two curves for $\beta>1$, the eigenvalues are complex with modulus above one (unstable, cyclical). For $c_1>1$ (not shown), the model is unstable for any value of $\beta$.
 
 
 ## Nonlinear systems
@@ -795,7 +803,7 @@ An $n$-dimensional nonlinear system may have multiple equilibria $y^*$. To analy
 Mathematically, linearisation around an equilibrium point can be done by conducting a first-order Taylor expansion around that equilibrium:
 
 $$
-y_t=f^i(y^*) + \sum_{j=1}^{n}\frac{\partial f^i(y^*)}{\partial y_{jt-1}}(y_{jt-1}-y_j^*),
+y_{it}\approx f^i(y^*) + \sum_{j=1}^{n}\frac{\partial f^i(y^*)}{\partial y_{jt-1}}(y_{jt-1}-y_j^*),
 $$
 
 where $i=1,2,...,n$.
@@ -808,7 +816,7 @@ $$
 
 where $A_{11}=\frac{\partial f^1(y^*)}{\partial y_{1t-1}}$ and so forth. 
 
-The matrix $A$ is the so-called *Jacobian matrix* of the system $f(y_{t-1})$ *evaluated at* $y^*$. The Jacobian matrix collects all partial derivatives of the state variables $y_t$ with respect to each other, i.e. $\frac{\partial y_{1t}}{\partial y_{1t-1}}$,  $\frac{\partial y_{1t}}{\partial y_{2t-1}}$, and so on.^[In this way, the Jacobian matrix can be regarded as a more general version of the coefficient matrix in linear systems.] The *linearised* Jacobian matrix $A$ can be obtained by plugging the equilibrium solutions for $y^*$ into the Jacobian.
+The matrix $A$ is the so-called *Jacobian matrix* of the system $f(y_{t-1})$ *evaluated at* $y^*$. The Jacobian matrix collects all partial derivatives of the state variables $y_t$ with respect to their lagged values $y_{t-1}$, i.e. $\frac{\partial y_{1t}}{\partial y_{1t-1}}$,  $\frac{\partial y_{1t}}{\partial y_{2t-1}}$, and so on.^[In this way, the Jacobian matrix can be regarded as a more general version of the coefficient matrix in linear systems.] The *linearised* Jacobian matrix $A$ can be obtained by plugging the equilibrium solutions for $y^*$ into the Jacobian.
 
 In practice, this means that to analyse the local stability of a nonlinear system, one needs to:
 
@@ -818,7 +826,7 @@ In practice, this means that to analyse the local stability of a nonlinear syste
 
 An example for the stability analysis of a simple two-dimensional nonlinear system can be found in @sec-ricardo_1_analytical.
 
-From an modelling point of view, nonlinear dynamic systems are of considerable interest because they allow for richer dynamics. For example, under certain conditions, a nonlinear system with complex eigenvalues can generate a *limit cycle*, which is an endogenous cycle that continues indefinitely without external shocks. A second example are *chaotic* dynamics, which are seemingly random despite being generate by a deterministic system. Chaotic models also often displayed sensitivity to initial conditions, i.e. a form of path dependence.
+From a modelling point of view, nonlinear dynamic systems are of considerable interest because they allow for richer dynamics. For example, under certain conditions, a nonlinear system with complex eigenvalues can generate a *limit cycle*, which is an endogenous cycle that continues indefinitely without external shocks. A second example are *chaotic* dynamics, which are seemingly random despite being generated by a deterministic system. Chaotic models also often display sensitivity to initial conditions, i.e. a form of path dependence.
 
 ## Key takeaways
 -   dynamic models are systems of difference (or differential) equations
@@ -837,7 +845,7 @@ From an modelling point of view, nonlinear dynamic systems are of considerable i
 2. Substitute away any other endogenous variables that are not state variables (e.g. by using the equilibrium solutions of the endogenous variables that are determined simultaneously within every period)
 3. Write your model as a system in the state variables only (with otherwise only exogenous parameters/variables) 
 4. Find the steady state solutions to the state variables by setting $y_t = y_{t-1}=y^*$
-5. Construct the Jacobian matrix of the system containing the partial derivatives of the state variables with respect to each other
+5. Construct the Jacobian matrix of the system containing the partial derivatives of the state variables with respect to their lagged values
 6. If the model has nonlinearities, plug the steady state solutions into the Jacobian matrix
 7. Check the stability of the system by relying on well-known stability conditions, e.g. those in @Gandolfo2009
 8. Check if other interesting properties can be derived (e.g. complex eigenvalues)
