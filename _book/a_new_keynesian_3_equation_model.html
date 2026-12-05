@@ -686,16 +686,16 @@ r_t = r_s + a_3(\pi_t-\pi^T)
 <span></span>
 <span><span class="co"># Set parameter values for different scenarios</span></span>
 <span><span class="va">A</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fl">6</span>,nrow<span class="op">=</span><span class="va">S</span>,ncol<span class="op">=</span><span class="va">Q</span><span class="op">)</span> <span class="co"># autonomous spending</span></span>
-<span><span class="va">pt</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fl">2</span>,nrow<span class="op">=</span><span class="va">S</span>,ncol<span class="op">=</span><span class="va">Q</span><span class="op">)</span> <span class="co"># Inflation target</span></span>
+<span><span class="va">pT</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fl">2</span>,nrow<span class="op">=</span><span class="va">S</span>,ncol<span class="op">=</span><span class="va">Q</span><span class="op">)</span> <span class="co"># Inflation target</span></span>
 <span><span class="va">ye</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fl">5</span>,nrow<span class="op">=</span><span class="va">S</span>,ncol<span class="op">=</span><span class="va">Q</span><span class="op">)</span> <span class="co"># Potential output</span></span>
 <span></span>
 <span><span class="va">A</span><span class="op">[</span><span class="fl">1</span>,<span class="va">s</span><span class="op">:</span><span class="va">Q</span><span class="op">]</span><span class="op">=</span><span class="fl">7</span>  <span class="co"># scenario 1: AD boost  </span></span>
-<span><span class="va">pt</span><span class="op">[</span><span class="fl">2</span>,<span class="va">s</span><span class="op">:</span><span class="va">Q</span><span class="op">]</span><span class="op">=</span><span class="fl">3</span>  <span class="co"># scenario 2: higher inflation target</span></span>
+<span><span class="va">pT</span><span class="op">[</span><span class="fl">2</span>,<span class="va">s</span><span class="op">:</span><span class="va">Q</span><span class="op">]</span><span class="op">=</span><span class="fl">3</span>  <span class="co"># scenario 2: higher inflation target</span></span>
 <span><span class="va">ye</span><span class="op">[</span><span class="fl">3</span>,<span class="va">s</span><span class="op">:</span><span class="va">Q</span><span class="op">]</span><span class="op">=</span><span class="fl">5.5</span>  <span class="co"># scenario 3: higher potential output</span></span>
 <span></span>
 <span><span class="co"># Initialise endogenous variables at equilibrium values</span></span>
 <span><span class="va">y</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">ye</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span></span>
-<span><span class="va">p</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">pt</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">p</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">pT</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span></span>
 <span><span class="va">rs</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="op">(</span><span class="va">A</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">ye</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">/</span><span class="va">a1</span> </span>
 <span><span class="va">r</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">rs</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span></span>
 <span></span>
@@ -714,7 +714,7 @@ r_t = r_s + a_3(\pi_t-\pi^T)
 <span>    <span class="va">rs</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="va">A</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">-</span> <span class="va">ye</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">)</span><span class="op">/</span><span class="va">a1</span></span>
 <span>    </span>
 <span>    <span class="co">#(4) Monetary policy rule, solved for r</span></span>
-<span>    <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pt</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">)</span></span>
+<span>    <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pT</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">)</span></span>
 <span>  </span>
 <span>  <span class="op">}</span> <span class="co"># close time loop</span></span>
 <span><span class="op">}</span>   <span class="co"># close scenarios loop</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -758,16 +758,16 @@ r_t = r_s + a_3(\pi_t-\pi^T)
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Set parameter values for different scenarios</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.full((S, Q), <span class="fl">6.0</span>)  <span class="co"># Autonomous spending</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>pt <span class="op">=</span> np.full((S, Q), <span class="fl">2.0</span>)  <span class="co"># Inflation target</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>pT <span class="op">=</span> np.full((S, Q), <span class="fl">2.0</span>)  <span class="co"># Inflation target</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> np.full((S, Q), <span class="fl">5.0</span>)  <span class="co"># Potential output</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>A[<span class="dv">0</span>, s:Q] <span class="op">=</span> <span class="dv">7</span>  <span class="co"># Scenario 1: AD boost</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>pt[<span class="dv">1</span>, s:Q] <span class="op">=</span> <span class="dv">3</span>  <span class="co"># Scenario 2: Higher inflation target</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>pT[<span class="dv">1</span>, s:Q] <span class="op">=</span> <span class="dv">3</span>  <span class="co"># Scenario 2: Higher inflation target</span></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>ye[<span class="dv">2</span>, s:Q] <span class="op">=</span> <span class="fl">5.5</span>  <span class="co"># Scenario 3: Higher potential output</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize endogenous variables at equilibrium values</span></span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>y[:, <span class="dv">0</span>] <span class="op">=</span> ye[:, <span class="dv">0</span>]</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>p[:, <span class="dv">0</span>] <span class="op">=</span> pt[:, <span class="dv">0</span>]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>p[:, <span class="dv">0</span>] <span class="op">=</span> pT[:, <span class="dv">0</span>]</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>rs[:, <span class="dv">0</span>] <span class="op">=</span> (A[:, <span class="dv">0</span>] <span class="op">-</span> ye[:, <span class="dv">0</span>]) <span class="op">/</span> a1</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>r[:, <span class="dv">0</span>] <span class="op">=</span> rs[:, <span class="dv">0</span>]</span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
@@ -781,7 +781,7 @@ r_t = r_s + a_3(\pi_t-\pi^T)
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        <span class="co"># (3) Stabilizing interest rate</span></span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        rs[i, t] <span class="op">=</span> (A[i, t] <span class="op">-</span> ye[i, t]) <span class="op">/</span> a1</span>
 <span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        <span class="co"># (4) Monetary policy rule, solved for r</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        r[i, t] <span class="op">=</span> rs[i, t] <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pt[i, t])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        r[i, t] <span class="op">=</span> rs[i, t] <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pT[i, t])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -914,13 +914,13 @@ Figure&nbsp;19.3: Policy rate under different scenarios
 <span><span class="va">b</span><span class="op">=</span><span class="fl">1</span>     <span class="co"># Sensitivity of central bank to inflation gap</span></span>
 <span><span class="va">a3</span><span class="op">=</span><span class="op">(</span><span class="va">a1</span><span class="op">*</span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="op">(</span><span class="va">b</span><span class="op">*</span><span class="va">a2</span><span class="op">)</span> <span class="op">+</span> <span class="va">a2</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="op">(</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">A</span><span class="op">=</span><span class="fl">6</span> <span class="co"># autonomous spending</span></span>
-<span><span class="va">pt</span><span class="op">=</span><span class="fl">2</span> <span class="co"># Inflation target</span></span>
+<span><span class="va">pT</span><span class="op">=</span><span class="fl">2</span> <span class="co"># Inflation target</span></span>
 <span><span class="va">ye</span><span class="op">=</span><span class="fl">5</span> <span class="co"># Potential output</span></span>
 <span><span class="va">rs</span><span class="op">=</span><span class="op">(</span><span class="va">A</span> <span class="op">-</span> <span class="va">ye</span><span class="op">)</span><span class="op">/</span><span class="va">a1</span> <span class="co"># Stabilising interest rate</span></span>
 <span></span>
 <span><span class="co"># Initialise endogenous variables at equilibrium values</span></span>
 <span><span class="va">y</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">ye</span></span>
-<span><span class="va">p</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">pt</span></span>
+<span><span class="va">p</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">pT</span></span>
 <span><span class="va">r</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">=</span><span class="va">rs</span></span>
 <span></span>
 <span><span class="co"># create a temporary inflation shock in period s</span></span>
@@ -940,7 +940,7 @@ Figure&nbsp;19.3: Policy rate under different scenarios
 <span>      <span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">a2</span> <span class="op">*</span> <span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">-</span> <span class="va">ye</span><span class="op">)</span> <span class="op">+</span> <span class="va">eps</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span></span>
 <span></span>
 <span>      <span class="co"># Monetary policy rule</span></span>
-<span>      <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pt</span><span class="op">)</span></span>
+<span>      <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pT</span><span class="op">)</span></span>
 <span></span>
 <span><span class="op">}</span> <span class="co"># close time loop</span></span>
 <span></span>
@@ -957,10 +957,10 @@ Figure&nbsp;19.3: Policy rate under different scenarios
 <span>      <span class="va">y</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">A</span> <span class="op">-</span> <span class="va">a1</span><span class="op">*</span><span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span></span>
 <span>        </span>
 <span>      <span class="co"># Rational expectations Phillips Curve </span></span>
-<span>      <span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">pt</span> <span class="op">+</span> <span class="va">a2</span> <span class="op">*</span> <span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">-</span> <span class="va">ye</span><span class="op">)</span> <span class="op">+</span> <span class="va">eps</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span></span>
+<span>      <span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">pT</span> <span class="op">+</span> <span class="va">a2</span> <span class="op">*</span> <span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">-</span> <span class="va">ye</span><span class="op">)</span> <span class="op">+</span> <span class="va">eps</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span></span>
 <span>    </span>
 <span>      <span class="co"># Monetary policy rule</span></span>
-<span>      <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pt</span><span class="op">)</span></span>
+<span>      <span class="va">r</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span> <span class="op">=</span> <span class="va">rs</span> <span class="op">+</span> <span class="va">a3</span><span class="op">*</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">i</span>,<span class="va">t</span><span class="op">]</span><span class="op">-</span><span class="va">pT</span><span class="op">)</span></span>
 <span>  </span>
 <span>  <span class="op">}</span> <span class="co"># close iterations loop</span></span>
 <span><span class="op">}</span>  <span class="co"># close time loop</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1036,13 +1036,13 @@ Figure&nbsp;19.5: Response of central bank to inflationary shock, different expe
 <span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">1</span>     <span class="co"># Sensitivity of central bank to inflation gap</span></span>
 <span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>a3 <span class="op">=</span> (a1 <span class="op">*</span> (<span class="dv">1</span> <span class="op">/</span> (b <span class="op">*</span> a2) <span class="op">+</span> a2))<span class="op">**</span>(<span class="op">-</span><span class="dv">1</span>)</span>
 <span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> <span class="dv">6</span>     <span class="co"># Autonomous spending</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>pt <span class="op">=</span> <span class="dv">2</span>    <span class="co"># Inflation target</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>pT <span class="op">=</span> <span class="dv">2</span>    <span class="co"># Inflation target</span></span>
 <span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> <span class="dv">5</span>    <span class="co"># Potential output</span></span>
 <span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>rs <span class="op">=</span> (A <span class="op">-</span> ye) <span class="op">/</span> a1  <span class="co"># Stabilising interest rate</span></span>
 <span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialise endogenous variables at equilibrium values</span></span>
 <span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>y[:, <span class="dv">0</span>] <span class="op">=</span> ye</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>p[:, <span class="dv">0</span>] <span class="op">=</span> pt</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>p[:, <span class="dv">0</span>] <span class="op">=</span> pT</span>
 <span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>r[:, <span class="dv">0</span>] <span class="op">=</span> rs</span>
 <span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a temporary inflation shock in period s</span></span>
@@ -1064,7 +1064,7 @@ Figure&nbsp;19.5: Response of central bank to inflationary shock, different expe
 <span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    p[i, t] <span class="op">=</span> p[i, t<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> a2 <span class="op">*</span> (y[i, t] <span class="op">-</span> ye) <span class="op">+</span> eps[i, t]</span>
 <span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Monetary policy rule</span></span>
-<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    r[i, t] <span class="op">=</span> rs <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pt)</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    r[i, t] <span class="op">=</span> rs <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pT)</span>
 <span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="co"># ----------------------------</span></span>
 <span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate rational expectations version of the model with an inflationary shock in t=s</span></span>
@@ -1081,10 +1081,10 @@ Figure&nbsp;19.5: Response of central bank to inflationary shock, different expe
 <span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>        y[i, t] <span class="op">=</span> A <span class="op">-</span> a1 <span class="op">*</span> r[i, t]</span>
 <span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>        </span>
 <span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Rational expectations Phillips Curve </span></span>
-<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>        p[i, t] <span class="op">=</span> pt <span class="op">+</span> a2 <span class="op">*</span> (y[i, t] <span class="op">-</span> ye) <span class="op">+</span> eps[i, t]</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>        p[i, t] <span class="op">=</span> pT <span class="op">+</span> a2 <span class="op">*</span> (y[i, t] <span class="op">-</span> ye) <span class="op">+</span> eps[i, t]</span>
 <span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Monetary policy rule</span></span>
-<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>        r[i, t] <span class="op">=</span> rs <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pt)</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>        r[i, t] <span class="op">=</span> rs <span class="op">+</span> a3 <span class="op">*</span> (p[i, t] <span class="op">-</span> pT)</span>
 <span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a><span class="co">## Plot results</span></span>
@@ -1146,7 +1146,7 @@ Figure&nbsp;19.5: Response of central bank to inflationary shock, different expe
 </section><section id="directed-graph" class="level2"><h2 class="anchored" data-anchor-id="directed-graph">Directed graph</h2>
 <p>Another perspective on the model’s properties is provided by its directed graph. A directed graph consists of a set of nodes that represent the variables of the model. Nodes are connected by directed edges. An edge directed from a node <span class="math inline">\(x_1\)</span> to node <span class="math inline">\(x_2\)</span> indicates a causal impact of <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Construct auxiliary Jacobian matrix for 7 variables: y, p, r, A, ye, rs, pt</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Construct auxiliary Jacobian matrix for 7 variables: y, p, r, A, ye, rs, pT</span></span>
 <span><span class="co"># where non-zero elements in regular Jacobian are set to 1 and zero elements are unchanged</span></span>
 <span></span>
 <span><span class="va">M_mat</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">1</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,</span>

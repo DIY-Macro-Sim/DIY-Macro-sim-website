@@ -77,16 +77,16 @@ a3=(a1*(1/(b*a2) + a2))^(-1)
 
 # Set parameter values for different scenarios
 A=matrix(data=6,nrow=S,ncol=Q) # autonomous spending
-pt=matrix(data=2,nrow=S,ncol=Q) # Inflation target
+pT=matrix(data=2,nrow=S,ncol=Q) # Inflation target
 ye=matrix(data=5,nrow=S,ncol=Q) # Potential output
 
 A[1,s:Q]=7  # scenario 1: AD boost  
-pt[2,s:Q]=3  # scenario 2: higher inflation target
+pT[2,s:Q]=3  # scenario 2: higher inflation target
 ye[3,s:Q]=5.5  # scenario 3: higher potential output
 
 # Initialise endogenous variables at equilibrium values
 y[,1]=ye[,1]
-p[,1]=pt[,1]
+p[,1]=pT[,1]
 rs[,1]=(A[,1] - ye[,1])/a1 
 r[,1]=rs[,1]
 
@@ -105,7 +105,7 @@ for (i in 1:S){
     rs[i,t] = (A[i,t] - ye[i,t])/a1
     
     #(4) Monetary policy rule, solved for r
-    r[i,t] = rs[i,t] + a3*(p[i,t]-pt[i,t])
+    r[i,t] = rs[i,t] + a3*(p[i,t]-pT[i,t])
   
   } # close time loop
 }   # close scenarios loop
@@ -156,16 +156,16 @@ a3 = (a1 * (1 / (b * a2) + a2)) ** (-1)
 
 # Set parameter values for different scenarios
 A = np.full((S, Q), 6.0)  # Autonomous spending
-pt = np.full((S, Q), 2.0)  # Inflation target
+pT = np.full((S, Q), 2.0)  # Inflation target
 ye = np.full((S, Q), 5.0)  # Potential output
 
 A[0, s:Q] = 7  # Scenario 1: AD boost
-pt[1, s:Q] = 3  # Scenario 2: Higher inflation target
+pT[1, s:Q] = 3  # Scenario 2: Higher inflation target
 ye[2, s:Q] = 5.5  # Scenario 3: Higher potential output
 
 # Initialize endogenous variables at equilibrium values
 y[:, 0] = ye[:, 0]
-p[:, 0] = pt[:, 0]
+p[:, 0] = pT[:, 0]
 rs[:, 0] = (A[:, 0] - ye[:, 0]) / a1
 r[:, 0] = rs[:, 0]
 
@@ -179,7 +179,7 @@ for i in range(S):
         # (3) Stabilizing interest rate
         rs[i, t] = (A[i, t] - ye[i, t]) / a1
         # (4) Monetary policy rule, solved for r
-        r[i, t] = rs[i, t] + a3 * (p[i, t] - pt[i, t])
+        r[i, t] = rs[i, t] + a3 * (p[i, t] - pT[i, t])
 
 ```
 
@@ -297,13 +297,13 @@ a2=0.7  # Sensitivity of inflation with respect to output gap
 b=1     # Sensitivity of central bank to inflation gap
 a3=(a1*(1/(b*a2) + a2))^(-1)
 A=6 # autonomous spending
-pt=2 # Inflation target
+pT=2 # Inflation target
 ye=5 # Potential output
 rs=(A - ye)/a1 # Stabilising interest rate
 
 # Initialise endogenous variables at equilibrium values
 y[,1]=ye
-p[,1]=pt
+p[,1]=pT
 r[,1]=rs
 
 # create a temporary inflation shock in period s
@@ -323,7 +323,7 @@ for (t in 2:Q){
       p[i,t] = p[i,t-1] + a2 * (y[i,t] - ye) + eps[i,t]
 
       # Monetary policy rule
-      r[i,t] = rs + a3*(p[i,t]-pt)
+      r[i,t] = rs + a3*(p[i,t]-pT)
 
 } # close time loop
 
@@ -340,10 +340,10 @@ for (t in 2:Q){
       y[i,t] = A - a1*r[i,t]
         
       # Rational expectations Phillips Curve 
-      p[i,t] = pt + a2 * (y[i,t] - ye) + eps[i,t]
+      p[i,t] = pT + a2 * (y[i,t] - ye) + eps[i,t]
     
       # Monetary policy rule
-      r[i,t] = rs + a3*(p[i,t]-pt)
+      r[i,t] = rs + a3*(p[i,t]-pT)
   
   } # close iterations loop
 }  # close time loop
@@ -405,13 +405,13 @@ a2 = 0.7  # Sensitivity of inflation with respect to output gap
 b = 1     # Sensitivity of central bank to inflation gap
 a3 = (a1 * (1 / (b * a2) + a2))**(-1)
 A = 6     # Autonomous spending
-pt = 2    # Inflation target
+pT = 2    # Inflation target
 ye = 5    # Potential output
 rs = (A - ye) / a1  # Stabilising interest rate
 
 # Initialise endogenous variables at equilibrium values
 y[:, 0] = ye
-p[:, 0] = pt
+p[:, 0] = pT
 r[:, 0] = rs
 
 # Create a temporary inflation shock in period s
@@ -433,7 +433,7 @@ for t in range(1, Q):  # Python is 0-based, so start at 1 for the 2nd period
     p[i, t] = p[i, t-1] + a2 * (y[i, t] - ye) + eps[i, t]
 
     # Monetary policy rule
-    r[i, t] = rs + a3 * (p[i, t] - pt)
+    r[i, t] = rs + a3 * (p[i, t] - pT)
 
 # ----------------------------
 # Simulate rational expectations version of the model with an inflationary shock in t=s
@@ -450,10 +450,10 @@ for t in range(1, Q):
         y[i, t] = A - a1 * r[i, t]
         
         # Rational expectations Phillips Curve 
-        p[i, t] = pt + a2 * (y[i, t] - ye) + eps[i, t]
+        p[i, t] = pT + a2 * (y[i, t] - ye) + eps[i, t]
     
         # Monetary policy rule
-        r[i, t] = rs + a3 * (p[i, t] - pt)
+        r[i, t] = rs + a3 * (p[i, t] - pT)
 
 
 ## Plot results
@@ -523,7 +523,7 @@ Another perspective on the model's properties is provided by its directed graph.
 #| label: fig-nk3-dag
 #| fig-cap: Directed graph of 3-Equation model
 
-# Construct auxiliary Jacobian matrix for 7 variables: y, p, r, A, ye, rs, pt
+# Construct auxiliary Jacobian matrix for 7 variables: y, p, r, A, ye, rs, pT
 # where non-zero elements in regular Jacobian are set to 1 and zero elements are unchanged
 
 M_mat=matrix(c(0,0,1,1,0,0,0,
